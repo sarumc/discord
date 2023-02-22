@@ -1,0 +1,24 @@
+{
+    "token": "MTAwNzcyMzkxODIxNzQ2MTg2MA.GxzjmL.FSW5wF1f2_FnMahN0SOFN25ddd40njHyUge9hw",
+
+    "id": {
+        "guild": "948682243612754000",
+
+        "channels": {
+            "general": "1076912542514937957"
+        },
+
+        "interactions": {
+            "staff-applications": "modal_0:staff-applications:",
+            "russian-caster": "modal_1:russian-caster:"
+        },
+
+        "team": [
+            "503999314863980564",
+            "763644007586332682",
+            "931633520680534078",
+            "528976837846630420",
+            "288192515209953280"
+        ]
+    }
+}
