@@ -1,0 +1,30 @@
+{
+    "missing-permissions": "You don't have the permissions to execute this command.",
+
+    "cmd-russiancaster-name": "russian-caster",
+    "cmd-russiancaster-desc": "Choose a random value from a list of elements",
+    "cmd-russiancaster-modal-title": "Russian caster",
+    "cmd-russiancaster-modal-input-title-label": "Title",
+    "cmd-russiancaster-modal-input-title-placeholder": "Optional",
+    "cmd-russiancaster-modal-input-choices-label": "Differents elements",
+    "cmd-russiancaster-modal-input-choices-placeholder": "Elements need to be separed by a return to line",
+
+    "cmd-rcon-name": "rcon",
+    "cmd-rcon-desc": "Use minecraft command via discord trough RCON protocol",
+
+    "cmd-serverstatus-name": "server-status",
+    "cmd-serverstatus-desc": "Get the status and some informations of the server",
+
+    "event-guildmemberadd-welcome": "Welcome amoung us <@{userId}> !",
+    "event-guildmemberadd-message": [
+        "Hoku is a network of Minecraft Bedrock Edition servers created from scratch by a group of friends with a common passion, monkeys.",
+        "",
+        "Our community is mainly French, English and Spanish but you are all accepted and we are actively working to facilitate the integration of the different Minecraftian communities."
+    ],
+
+    "event-interactioncreate-caster-embed": [
+        "Amoung:\n {choices}",
+        "",
+        "The caster has choose `{choice}`"
+    ]
+}
