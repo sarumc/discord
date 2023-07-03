@@ -1,11 +1,45 @@
 {
-    "token": "MTAwNzcyMzkxODIxNzQ2MTg2MA.GxzjmL.FSW5wF1f2_FnMahN0SOFN25ddd40njHyUge9hw",
+    "token": "OTU5MTM4ODkxODY3MjQ2Njgy.GjKEuN.YbCnkRZzIgn1u47zbBVqztvrfYqjV8kTtwN5qc",
+    "ip": "mcpe.plutonium.best",
+    "port": 19132,
 
-    "id": {
-        "guild": "948682243612754000",
+    "rcon": {
+        "port": 6666,
+        "password": ""
+    },
+
+    "status_time": 10,
+    "query_api": "https://api.mcsrvstat.us/bedrock/2",
+
+    "discord": {
+        "community_guild": "948682243612754000",
+        "staff_guild": "1122967823094911029",
 
         "channels": {
-            "general": "1076912542514937957"
+            "cm_general": "1076912542514937957",
+            "cm_commands": "1009770673310285875",
+
+            "staff_general": "",
+            "staff_commands": "",
+            "horus": "1122967824336429116"
+        },
+
+        "categories": {
+            "tickets": ""
+        },
+
+        "roles": {
+            "owner": "1122967823396905104",
+            "admin": "1122967823396905103",
+            "mods": "988912399811756033",
+            "helper": "1122967823384313879",
+            "staff": "1007766434862084187",
+
+            "team": "1122967823384313882"
+        },
+
+        "emojis": {
+            "risisinge": "<:risisinge:1003333249059262584>"
         },
 
         "interactions": {

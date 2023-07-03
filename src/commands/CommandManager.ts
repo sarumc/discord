@@ -1,4 +1,4 @@
-import { Collection } from "discord.js";
+import { Collection, Guild } from "discord.js";
 import { readdirSync } from "fs";
 import Client from "../Client";
 import Logger from "../utils/Logger";
@@ -30,9 +30,13 @@ export default class CommandManager {
     }
 
     public async register() : Promise<void> {
-        await(await Client.instance.getGuild()).commands.set(
-            this.commands.map(cmd => cmd.slashCommand.toJSON())
-        )
+        const guilds: Promise<Guild>[] = Client.instance.getGuilds();
+
+        for(let i: number = 0; i < guilds.length; ++i) {
+            await(await Client.instance.getGuilds()[i]).commands.set(
+                this.commands.map(cmd => cmd.slashCommand.toJSON())
+            )
+        }
 
         Logger.info("Successfully registered application (/) commands")
     }

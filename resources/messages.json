@@ -1,5 +1,33 @@
 {
     "missing-permissions": "You don't have the permissions to execute this command.",
+    "not-in-commands": "Please respect the channels and use commands in the channel <#{channelId}> !",
+    "need-text-channel": "You need to use this command on a text channel",
+
+    "reboot": "I got reboot by <@{userId}>...",
+
+    "self-sanctions": "You can't apply any sanctions (ban, kick, timeout...) to yourself",
+    "staff-sanctions": "You can't apply any sanctions (ban, kick, timeout...) to another staff",
+
+    "command-not-found": "This command cannot be found ! Press /help to get the list of commands !",
+
+    "welcome-image": "https://cdn.discordapp.com/attachments/988889015442878494/1009768720056463360/cdf09b00aea778cb509aafc4cccc4e77.png",
+    "cant-fetch-infos": "The server is offline i can't fetch usefull informations about it, try later {emojis}",
+    
+    "bulk-delete": "<@{cmd.user.id}> bulk deleted {number} messages in <#{channel.id}>",
+    "cant-bulk-channel": "You don't have the permissions to bulk delete a channel",
+    "error-bulk-delete": "An error occured while bulk deleting in a channel : {String(ex)}",
+
+    "kick-message": "<@{userId}> has been kicked from the server",
+    "player-kick-message": "You have been kicked from the server",
+
+    "ban-message": "<@{userId}> has been banned from the server",
+    "player-ban-message": "You have been banned from the server",
+
+    "unban-message": "<@{userId}> has been unbanned",
+    "player-unban-message": "You have been unbanned",
+
+    "timeout-message": "",
+    "player-timeout-message": "",
 
     "cmd-russiancaster-name": "russian-caster",
     "cmd-russiancaster-desc": "Choose a random value from a list of elements",
@@ -11,11 +39,66 @@
 
     "cmd-rcon-name": "rcon",
     "cmd-rcon-desc": "Use minecraft command via discord trough RCON protocol",
+    "cmd-rcon-options-cmd-name": "cmd",
+    "cmd-rcon-options-cmd-desc": "The minecraft command to execute",
 
     "cmd-serverstatus-name": "server-status",
     "cmd-serverstatus-desc": "Get the status and some informations of the server",
 
-    "event-guildmemberadd-welcome": "Welcome amoung us <@{userId}> !",
+    "cmd-ip-name": "ip",
+    "cmd-ip-desc": "Get a link that setup Hoku in your servers list and open Minecraft for you !",
+
+    "cmd-annoucement-name": "annoucement",
+    "cmd-annoucement-desc": "Create an annoucement",
+
+    "cmd-reboot-name": "reboot",
+    "cmd-reboot-desc": "Reboot the bot",
+
+    "cmd-ping-name": "ping",
+    "cmd-ping-desc": "Get bot's and API's latencies",
+
+    "cmd-clean-name": "clean",
+    "cmd-clean-desc": "Delete up to 100 messages at once",
+    "cmd-clean-options-count-name": "count",
+    "cmd-clean-options-count-desc": "The number of messages to delete",
+    "cmd-clean-options-user-name": "user",
+    "cmd-clean-options-user-desc": "If you wish, you can choose to delete the last n messages from the selected user.",
+
+    "cmd-ban-name": "ban",
+    "cmd-ban-desc": "Ban a player from the server",
+    "cmd-ban-options-user-name": "target",
+    "cmd-ban-options-user-desc": "The player you want to ban",
+    "cmd-ban-options-reason-name": "reason",
+    "cmd-ban-options-reason-desc": "The reason of the ban",
+    "cmd-ban-options-ing-name": "ing",
+    "cmd-ban-options-ing-desc": "Choose to apply this sanction in game by settings this params to true",
+
+    "cmd-kick-name": "kick",
+    "cmd-kick-desc": "Kick a player from the server",
+    "cmd-kick-options-user-name": "target",
+    "cmd-kick-options-user-desc": "The player you want to kick",
+    "cmd-kick-options-reason-name": "reason",
+    "cmd-kick-options-reason-desc": "The reason of the kick",
+    "cmd-kick-options-ing-name": "ing",
+    "cmd-kick-options-ing-desc": "Choose to apply this sanction in game by settings this parameter to true",
+
+    "cmd-help-name": "help",
+    "cmd-help-desc": "Display the help menu of the bot",
+    "cmd-help-options-cmd-name": "cmd",
+    "cmd-help-options-cmd-desc": "Choose to get informations about the command of your choice by using this parameter",
+
+    "cmd-timeout-name": "timeout",
+    "cmd-timeout-desc": "Timeout a player",
+    "cmd-timeout-options-user-name": "target",
+    "cmd-timeout-options-user-desc": "The player you want to timeout",
+    "cmd-timeout-options-duration-name": "duration",
+    "cmd-timeout-options-duration-desc": "Timeout duration (30m, 1h, 1 day)",
+    "cmd-timeout-options-reason-name": "reason",
+    "cmd-timeout-options-reason-desc": "The reason of the timeout",
+    "cmd-timeout-options-ing-name": "ing",
+    "cmd-timeout-options-ing-desc": "Choose to apply this sanction in game by settings this parameter to true",
+
+    "event-guildmemberadd-welcome": "Welcome among us <@{userId}> !",
     "event-guildmemberadd-message": [
         "Hoku is a network of Minecraft Bedrock Edition servers created from scratch by a group of friends with a common passion, monkeys.",
         "",
@@ -23,7 +106,7 @@
     ],
 
     "event-interactioncreate-caster-embed": [
-        "Amoung:\n {choices}",
+        "Among:\n {choices}",
         "",
         "The caster has choose `{choice}`"
     ]

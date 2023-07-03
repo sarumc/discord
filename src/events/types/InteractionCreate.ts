@@ -1,14 +1,15 @@
-import { Interaction, EmbedBuilder, Colors } from "discord.js";
-import Event, { EventName } from "../Event";
-import * as config from "../../../resources/config.json";
+import {Interaction, EmbedBuilder, Colors, Events} from "discord.js";
 import { message } from "../../utils/Utils";
+import Event, { EventName } from "../Event";
+
+import * as config from "../../../resources/config.json";
 
 export default class InteractionCreate extends Event {
-    public name: EventName = "interactionCreate";
+    public name: EventName = Events.InteractionCreate;
     public description: string = "";
 
     public async run(interaction: Interaction) : Promise<void> {
-        if(!interaction.isModalSubmit() || interaction.customId !== config.id.interactions["russian-caster"]) return;
+        if(!interaction.isModalSubmit() || interaction.customId !== config.discord.interactions["russian-caster"]) return;
 
         const title = interaction.fields.getTextInputValue("title");
         const choices = interaction.fields.getTextInputValue("choices").split("\n").map(c => c.trim()).filter(c => c.length > 0);
@@ -21,7 +22,7 @@ export default class InteractionCreate extends Event {
                     choices.map(c => `- \`${c}\``).join(" ;\n"), 
                     choice
                 ]))
-                .setColor(Colors.Aqua)
+                .setColor(Colors.Blue)
             ]
         });
     }

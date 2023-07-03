@@ -1,12 +1,16 @@
 import { ChatInputCommandInteraction, Colors, SlashCommandBuilder } from "discord.js";
-import { linearSearch, message } from "../../utils/Utils";
-import * as mcUtil from "minecraft-server-util";
-import Client from "../../Client";
-import Command from "../Command";
-import Logger from "../../utils/Logger";
+import { fetchBedrockServer, getFormattedDate, message } from "../../utils/Utils";
 import { EmbedBuilder } from "@discordjs/builders";
 
+import Command from "../Command";
+import Client from "../../Client";
+
+import * as config from "../../../resources/config.json";
+
+const client: Client = Client.instance;
+
 export default class ServerStatus extends Command {
+    public readonly usage = `/${message("cmd-serverstatus-name")}`;
 
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-serverstatus-name"))
@@ -14,29 +18,30 @@ export default class ServerStatus extends Command {
     )
 
     public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
-        if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id)) {
-            cmd.reply({
-                content: message("missing-permissions"),
-                ephemeral: true
-            })
-
+        if(cmd.channelId != config.discord.channels.cm_commands) {
+            await cmd.reply({ content: message("not-in-commands", [config.discord.channels.cm_commands ?? ""]), ephemeral: true });
             return;
         }
 
-        const options = {
-            enableSRV: true // SRV record lookup
-        };
-
-        mcUtil.statusBedrock("host", 19132, options).then((result) => {
-            cmd.reply({
-                embeds: [
+        const serverInfo = await fetchBedrockServer(config.ip);
+        if(client.user !== null) {
+            if(serverInfo.online) {
+                await cmd.reply({ embeds: [
                     new EmbedBuilder()
-                        .setTitle("**Server status**")
-                        .setDescription("Players online : " + result.players.online)
-                        .setColor(Colors.Aqua)
-                ]
-            })
-
-        }).catch((error) => console.log(error))
+                        .setTitle("Server status")
+                        .setColor(Colors.Blue)
+                        .addFields(
+                            { name: "IP", value: config.ip },
+                            { name: "Port", value: String(config.port) },
+                            { name: "Joueurs", value: `${serverInfo.players.online}/${serverInfo.players.max}`},
+                            { name: "Version", value: serverInfo.version }
+                        )
+                ]});
+            } else {
+                await cmd.reply({ 
+                    content: message("cant-fetch-infos", [config.discord.emojis.risisinge ?? "!"]) 
+                });
+            }
+        }
     }
 }

@@ -1,29 +1,33 @@
-import { ChatInputCommandInteraction, TextInputStyle } from "discord.js";
-import { linearSearch, message } from "../../utils/Utils";
-import * as config from "../../../resources/config.json";
+import { ChatInputCommandInteraction, GuildMember, TextInputStyle } from "discord.js";
 import { ActionRowBuilder, ModalBuilder, SlashCommandBuilder, TextInputBuilder} from "@discordjs/builders";
-import Client from "../../Client";
+import { message } from "../../utils/Utils";
+
 import Command from "../Command";
 
+import * as config from "../../../resources/config.json";
+
 export default class RussianCaster extends Command {
-    
+    public readonly usage = `/${message("cmd-russiancaster-name")}`;
+
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-russiancaster-name"))
         .setDescription(message("cmd-russiancaster-desc"))
 
     public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
-        if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id)) {
-            cmd.reply({
-                content: message("missing-permissions"),
-                ephemeral: true
-            })
-
-            return;
+        if(cmd.member instanceof GuildMember) {
+            if(!cmd.member.roles.cache.has(config.discord.roles.staff)) {
+                await cmd.reply({
+                    content: message("missing-permissions"),
+                    ephemeral: true
+                })
+    
+                return;
+            }
         }
-
+        
         const modal = new ModalBuilder()
             .setTitle(message("cmd-russiancaster-modal-title"))
-            .setCustomId(config.id.interactions["russian-caster"])
+            .setCustomId(config.discord.interactions["russian-caster"])
             .addComponents(
                 new ActionRowBuilder<TextInputBuilder>().addComponents(
                     new TextInputBuilder()
