@@ -25,8 +25,8 @@ export default class GuildMemberAdd extends Event {
             return;
         }
 
-        member.send(message("welcome-image"));
-        member.send(
+        await member.send(message("welcome-image"));
+        await member.send(
             "Welcome to Hoku's Discord !\n\n" +
             "You can now synchronize your Discord account with your Minecraft account, allowing you to do the following things :\n\n" +
 
@@ -43,12 +43,12 @@ export default class GuildMemberAdd extends Event {
             "- Once you're connected, run the command `/discord`. You will receive a PIN code in the chat.\n" +
             "- Now, on discord, type the following command --> `/link <your_code>`\n\n" +
 
-            "You can see this procedures more in details at https://playhoku.fr/discord\n" +
+            "You can see these procedures more in details at https://playhoku.fr/discord\n" +
             "Thank you and welcome to our Discord community !"
         );
 
-        general.send(message("event-guildmemberadd-welcome", [member.user.id ?? ""]))
-        general.send({ embeds: [
+        await general.send(message("event-guildmemberadd-welcome", [member.user.id ?? ""]))
+        await general.send({ embeds: [
             new EmbedBuilder()
                 .setDescription(message("event-guildmemberadd-message"))
                 .setColor(Colors.Blue)
