@@ -1,4 +1,4 @@
-import { Collection, Guild } from "discord.js";
+import { Collection, Guild} from "discord.js";
 import { readdirSync } from "fs";
 import Client from "../Client";
 import Logger from "../utils/Logger";
@@ -20,7 +20,7 @@ export default class CommandManager {
             }
 
             Client.instance.on("interactionCreate", async interaction => {
-                if (!interaction.isChatInputCommand()) return;
+                if (!interaction.isCommand()) return;
     
                 const command = this.commands.get(interaction.commandName);
     
@@ -30,16 +30,28 @@ export default class CommandManager {
     }
 
     public async register() : Promise<void> {
-        const guilds: Promise<Guild>[] = Client.instance.getGuilds();
+        const guild: Promise<Guild> = Client.instance.getCommunityGuild();
 
-        for(let i: number = 0; i < guilds.length; ++i) {
-            await(await Client.instance.getGuilds()[i]).commands.set(
-                this.commands.map(cmd => cmd.slashCommand.toJSON())
-            )
-        }
+        await(await guild).commands.set(
+            this.commands.map(cmd => cmd.slashCommand.toJSON())
+        )
 
         Logger.info("Successfully registered application (/) commands")
     }
 
-    // TODO : unregister
+    public async unregister() : Promise<void> {
+        this.commands.forEach((value, key, map) => {
+            delete require.cache[require.resolve(`./${value.className}.ts`)];
+            this.commands.delete(value.name);
+        })
+
+        Logger.info("Successfully unregistered application (/) commands")
+    }
+
+    public async reload() : Promise<void> {
+        await this.unregister();
+        await this.register();
+
+        Logger.info("Successfully reloaded application (/) commands")
+    }
 }
