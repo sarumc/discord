@@ -1,12 +1,11 @@
-import { ChatInputCommandInteraction, Colors, Role, TextInputStyle } from "discord.js";
-import { getFormattedDate, linearSearch, message } from "../../utils/Utils";
+import { linearSearch, message } from "../../utils/Utils";
 import { EmbedBuilder, SlashCommandBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
 
 import * as config from "../../../resources/config.json";
 import Client from "../../Client";
-import Logger from "../../utils/Logger";
+import {CommandInteraction, MessageEmbed} from "discord.js";
 
 const client: Client = Client.instance;
 
@@ -23,7 +22,7 @@ export default class Help extends Command {
             .setRequired(false)    
         )
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.channelId != config.discord.channels.cm_commands) {
             await cmd.reply({ content: message("not-in-commands", [config.discord.channels.cm_commands ?? ""]), ephemeral: true });
             return;
@@ -35,20 +34,20 @@ export default class Help extends Command {
         if(client.user !== null) {
             if(moreInfo == null) {
                 await cmd.reply({ embeds: [
-                    new EmbedBuilder()
+                    new MessageEmbed()
                         .setTitle(":globe_with_meridians: Help menu")
                         .setDescription("List of commands : \n" + commands.map(c => `\`${c.name}\``).join(", ") + "\n\nYou can get more informations about a command by typing : `/help [cmd]`")
-                        .setColor(Colors.Blue)
+                        .setColor("BLUE")
                 ]});
             } else {
-                var cmds: string[] = Array.from(commands.keys());
+                const cmds: string[] = Array.from(commands.keys());
 
                 if(linearSearch(cmds, moreInfo)) {
-                    var c = commands.get(moreInfo);
+                    const c = commands.get(moreInfo);
 
                     await cmd.reply({ embeds: [
-                        new EmbedBuilder()
-                        .setColor(Colors.Blue)
+                        new MessageEmbed()
+                        .setColor("BLUE")
                         .setTitle(":globe_with_meridians: Help menu")
                         .setDescription(`__**Notes:**__ : \nParameters between **[ ]** are optional, those between **< >** are mandatory. \n\n**Name** : \`${c?.name}\`\n**Description** : \`${c?.description}\`\n**Usage** : \`${c?.getUsage}\``)
                     ]});

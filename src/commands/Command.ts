@@ -1,5 +1,5 @@
 import { SlashCommandBuilder, SlashCommandSubcommandsOnlyBuilder } from "@discordjs/builders";
-import { ChatInputCommandInteraction } from "discord.js";
+import { CommandInteraction } from "discord.js";
 
 export default abstract class Command {
     public abstract readonly slashCommand: Omit<SlashCommandBuilder, "addSubcommand" | "addSubcommandGroup"> | SlashCommandSubcommandsOnlyBuilder;
@@ -7,6 +7,10 @@ export default abstract class Command {
 
     get name(): string {
         return this.slashCommand.name;
+    }
+
+    get className() : string {
+        return (<any>this).constructor.name;
     }
 
     get description(): string {
@@ -17,5 +21,5 @@ export default abstract class Command {
         return this.usage;
     }
 
-    public abstract run(command: ChatInputCommandInteraction) : void;
+    public abstract run(command: CommandInteraction) : void;
 }

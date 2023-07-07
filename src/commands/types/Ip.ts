@@ -1,6 +1,6 @@
-import { ChatInputCommandInteraction, Colors, Role, TextInputStyle } from "discord.js";
-import { getFormattedDate, message } from "../../utils/Utils";
-import { EmbedBuilder, SlashCommandBuilder } from "@discordjs/builders";
+import {CommandInteraction, MessageEmbed } from "discord.js";
+import { message } from "../../utils/Utils";
+import { SlashCommandBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
 
@@ -16,7 +16,7 @@ export default class Ip extends Command {
         .setName(message("cmd-ip-name"))
         .setDescription(message("cmd-ip-desc"))
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.channelId != config.discord.channels.cm_commands) {
             await cmd.reply({ content: message("not-in-commands", [config.discord.channels.cm_commands ?? ""]), ephemeral: true });
             return;
@@ -24,9 +24,9 @@ export default class Ip extends Command {
 
         if(client.user !== null) {
             await cmd.reply({ embeds: [
-                new EmbedBuilder()
+                new MessageEmbed()
                     .setTitle("Server informations")
-                    .setColor(Colors.Blue)
+                    .setColor("BLUE")
                     .addFields(
                         { name: "IP", value: config.ip },
                         { name: "Port", value: String(config.port) }

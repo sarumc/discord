@@ -1,4 +1,4 @@
-import { GuildMember, EmbedBuilder, ChannelType, Colors, Events } from "discord.js";
+import {GuildMember, MessageEmbed} from "discord.js";
 import { message } from "../../utils/Utils";
 import Event, { EventName } from "../Event";
 
@@ -8,7 +8,7 @@ import Logger from "../../utils/Logger";
 import * as config from "../../../resources/config.json";
 
 export default class GuildMemberAdd extends Event {
-    public name: EventName = Events.GuildMemberAdd;
+    public name: EventName = "guildMemberAdd";
     public description: string = "";
 
     public async run(member: GuildMember) : Promise<void> {
@@ -18,7 +18,7 @@ export default class GuildMemberAdd extends Event {
         
         const id = config.discord.channels.cm_general;
         const general = await (await Client.instance.getCommunityGuild()).channels.fetch(id);
-        if(general?.type !== ChannelType.GuildText) return;
+        if(general?.type !== "GUILD_TEXT") return;
         
         if(!general) {
             Logger.error(`${id} is not a text channel of the Hoku guild`);
@@ -49,9 +49,9 @@ export default class GuildMemberAdd extends Event {
 
         await general.send(message("event-guildmemberadd-welcome", [member.user.id ?? ""]))
         await general.send({ embeds: [
-            new EmbedBuilder()
+            new MessageEmbed()
                 .setDescription(message("event-guildmemberadd-message"))
-                .setColor(Colors.Blue)
+                .setColor("BLUE")
             ],
         })
     }

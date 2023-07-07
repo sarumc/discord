@@ -6,6 +6,7 @@ A Discord Bot written in TypeScript for Hoku's Community
 
 - [x] Rcon command
 - [x] Reboot command
+- [ ] Reload command
 - [x] Clean command
 - [x] Russian Caster command
 - [ ] Staff application command

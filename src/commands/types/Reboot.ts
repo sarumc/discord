@@ -1,5 +1,4 @@
-import { ChannelType, ChatInputCommandInteraction } from "discord.js";
-import { linearSearch, message } from "../../utils/Utils";
+import {linearSearch, message, sendToHorus} from "../../utils/Utils";
 import { SlashCommandBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
@@ -7,8 +6,7 @@ import Client from "../../Client";
 import Logger from "../../utils/Logger";
 
 import * as config from "../../../resources/config.json";
-
-const client: Client = Client.instance;
+import {CommandInteraction} from "discord.js";
 
 export default class Reboot extends Command {
     public readonly usage = `/${message("cmd-reboot-name")}`;
@@ -17,7 +15,7 @@ export default class Reboot extends Command {
         .setName(message("cmd-reboot-name"))
         .setDescription(message("cmd-reboot-desc"))
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id)) {
             await cmd.reply({
                 content: message("missing-permissions"),
@@ -32,17 +30,13 @@ export default class Reboot extends Command {
             return;
         }
 
-        const id = config.discord.channels.horus;
-        const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
-        if(horus?.type !== ChannelType.GuildText) return;
-        
-        horus.send(message("reboot", [cmd.user.id ?? "Unknown"])).then(() => {
+        await sendToHorus(message("reboot", [cmd.user.id ?? "Unknown"])).then(() => {
             Logger.warn(message("reboot", [cmd.user.id ?? "Unknown"]));
 
-            client.destroy();
+            cmd.client.destroy();
             process.exit(1);
-        });
+        })
 
-        cmd.reply({ content: message("reboot", [cmd.user.id ?? "Unknown"]) })
+        await cmd.reply({ content: message("reboot", [cmd.user.id ?? "Unknown"]) })
     }
 }

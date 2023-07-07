@@ -1,5 +1,4 @@
-import { ActivityType, Events, Guild, Status } from "discord.js";
-import { fetchBedrockServer, message } from "../../utils/Utils";
+import { Guild } from "discord.js";
 import Event, { EventName } from "../Event";
 
 import Client from "../../Client";
@@ -11,14 +10,14 @@ import * as mcUtil from "minecraft-server-util";
 const client: Client = Client.instance;
 
 export default class Ready extends Event {
-    public name: EventName = Events.ClientReady;
+    public name: EventName = "ready";
     public description: string = "";
 
     public once = true;
 
     public async run(guild: Guild) : Promise<void> {
-        client.cmdMgr.register();
-        this.firstStatus();
+        await client.cmdMgr.register();
+        await this.firstStatus();
 
         // TODO : status of the sever updating every 10min, in the channel status
 
@@ -30,8 +29,8 @@ export default class Ready extends Event {
             status: "idle",
             activities: [
                 {
-                    name: `playhoku.com | ${config.port}`,
-                    type: ActivityType.Watching
+                    name: `${config.ip} | ${config.port}`,
+                    type: "WATCHING",
                 }
             ]
         });
@@ -40,20 +39,20 @@ export default class Ready extends Event {
     }
 
     private async secondStatus() {
-        // i don't use the fetchBedrockServer from Utils class here, due to fetching problems
+        // I don't use the fetchBedrockServer from Utils class here, due to fetching problems
         // need to fix on refactoring branch
         mcUtil.statusBedrock(config.ip, config.port, { enableSRV: true, timeout: 1000 * 5 }).then((res) => {
             client.user?.setPresence({
                 status: "idle",
                 activities: [
                     {
-                        name: `${res.players.online}/${res.players.max} players`,
-                        type: ActivityType.Watching
+                        name: `${res.players.online > 0 ? res.players.online : "??"}/${res.players.max} players`,
+                        type: "WATCHING",
                     }
                 ] 
             })
         }).catch((err) => {
-            Logger.error(message("cant-fetch-infos", ["/!\\"]));
+            Logger.warn(err);
         });
 
         setTimeout(() => { this.firstStatus(); }, 1000 * config.status_time);

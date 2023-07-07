@@ -1,6 +1,6 @@
-import { ChannelType, ChatInputCommandInteraction, Colors, GuildMember } from "discord.js";
-import { getFormattedDate,  getMinecraftUsername, linearSearch, message } from "../../utils/Utils";
-import { EmbedBuilder, SlashCommandBuilder } from "@discordjs/builders";
+import {CommandInteraction, GuildMember, MessageEmbed} from "discord.js";
+import {getFormattedDate, getMinecraftUsername, message, sendToHorus} from "../../utils/Utils";
+import { SlashCommandBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
 
@@ -35,7 +35,7 @@ export default class Ban extends Command {
             .setRequired(false)
         )
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.member instanceof GuildMember) {
             if
             (
@@ -66,41 +66,39 @@ export default class Ban extends Command {
                         if(!ing) {
                             const id = config.discord.channels.horus;
                             const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
-                            if(horus?.type !== ChannelType.GuildText) return;
+                            if(horus?.type !== "GUILD_TEXT") return;
             
                             if(!horus) {
                                 Logger.error(`${id} is not a text channel of the Hoku guild`);
                                 return;
                             }
             
-                            horus.send({ embeds: [
-                                new EmbedBuilder()
-                                    .setTitle(message("ban-message", [user.id ?? "unknown"]))
-                                    .addFields(
-                                        { name: `Reason`, value: `${reason ?? "No reason provided"}`}, 
-                                        { name: "Mods", value: `<@${cmd.member.id}>` },
-                                        { name: "Platform", value: "Discord" }
-                                    )
-                                    .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-                                    .setColor(Colors.Blue)
-                                ],
-                            });
+                            await sendToHorus(new MessageEmbed()
+                                .setTitle(message("ban-message", [user.id ?? "unknown"]))
+                                .addFields(
+                                    {name: `Reason`, value: `${reason ?? "No reason provided"}`},
+                                    {name: "Mods", value: `<@${cmd.member.id}>`},
+                                    {name: "Platform", value: "Discord"}
+                                )
+                                .setFooter({text: `ID : ${user.id} ・ ${getFormattedDate()}`})
+                                .setColor("BLUE")
+                            )
         
-                            user.send({ embeds: [
-                                new EmbedBuilder()
+                            await user.send({ embeds: [
+                                new MessageEmbed()
                                     .setTitle(message("player-ban-message"))
-                                    .setImage(user.avatarURL())
+                                    .setImage(<string>user.avatarURL())
                                     .addFields(
                                         { name: `Reason`, value: `${reason ?? "No reason provided"}`}, 
                                         { name: "Mods", value: `<@${cmd.member.id}>` },
                                         { name: "Platform", value: "Discord" }
                                     )
                                     .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-                                    .setColor(Colors.Blue)
+                                    .setColor("BLUE")
                                 ],
                             });
             
-                            cmd.reply({ content: message("ban-message", [user.id ?? "unknown"]), ephemeral: true });
+                            await cmd.reply({ content: message("ban-message", [user.id ?? "unknown"]), ephemeral: true });
     
                             cmd.guild?.members.fetch(user.id).then((member) => {
                                 member.ban({ reason: reason }).catch((err) => Logger.error(err));
@@ -115,7 +113,7 @@ export default class Ban extends Command {
                                 await client.connect("host", config.rcon.port, options)
                                 await client.login("pass", options)
                     
-                                const message = await client.execute(`/ban ${getMinecraftUsername(user)} ${reason}` ?? "")
+                                const message = await client.execute(`/ban ${(await getMinecraftUsername(user))} ${reason}` ?? "")
                                 Logger.debug(message)
                     
                                 client.close()

@@ -18,6 +18,7 @@
         "channels": {
             "cm_general": "1076912542514937957",
             "cm_commands": "1009770673310285875",
+            "tickets": "988895685032173618",
 
             "staff_general": "",
             "staff_commands": "",
@@ -25,7 +26,7 @@
         },
 
         "categories": {
-            "tickets": ""
+            "tickets": "1126503485026869278"
         },
 
         "roles": {
@@ -44,8 +45,13 @@
 
         "interactions": {
             "staff-applications": "modal_0:staff-applications:",
-            "russian-caster": "modal_1:russian-caster:"
+            "russian-caster": "modal_1:russian-caster:",
+            "report-button": "button_0:report",
+            "partner-button":  "button_1:partner",
+            "help-button": "button_2:help"
         },
+
+        "tickets_setup": false,
 
         "team": [
             "503999314863980564",

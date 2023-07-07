@@ -1,11 +1,11 @@
-import { ChatInputCommandInteraction, Colors, SlashCommandBuilder } from "discord.js";
 import { getFormattedDate, linearSearch, message } from "../../utils/Utils";
 
 import Client from "../../Client";
 import Command from "../Command";
 
 import * as config from "../../../resources/config.json";
-import { EmbedBuilder } from "@discordjs/builders";
+import {EmbedBuilder, SlashCommandBuilder} from "@discordjs/builders";
+import {CommandInteraction, MessageEmbed} from "discord.js";
 
 const client: Client = Client.instance;
 
@@ -16,7 +16,7 @@ export default class Ping extends Command {
         .setName(message("cmd-ping-name"))
         .setDescription(message("cmd-ping-desc"))
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         const start = new Date().getMilliseconds();
 
         if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id)) {
@@ -36,9 +36,9 @@ export default class Ping extends Command {
         if(client.user !== null) {
             await cmd.reply({
                 embeds: [
-                    new EmbedBuilder()
+                    new MessageEmbed()
                         .setTitle("Latencies")
-                        .setColor(Colors.Blue)
+                        .setColor("BLUE")
                         .addFields(
                             { name: "API", value: `${Math.round(client.ws.ping)} ms` },
                             { name: "Bot", value: `${(new Date().getMilliseconds() - start)} ms` },

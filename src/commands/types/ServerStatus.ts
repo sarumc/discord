@@ -1,11 +1,12 @@
-import { ChatInputCommandInteraction, Colors, SlashCommandBuilder } from "discord.js";
+import { CommandInteraction, MessageEmbed } from "discord.js";
 import { fetchBedrockServer, getFormattedDate, message } from "../../utils/Utils";
-import { EmbedBuilder } from "@discordjs/builders";
+import { SlashCommandBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
 import Client from "../../Client";
 
 import * as config from "../../../resources/config.json";
+import {Color} from "chalk";
 
 const client: Client = Client.instance;
 
@@ -17,7 +18,7 @@ export default class ServerStatus extends Command {
         .setDescription(message("cmd-serverstatus-desc")
     )
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.channelId != config.discord.channels.cm_commands) {
             await cmd.reply({ content: message("not-in-commands", [config.discord.channels.cm_commands ?? ""]), ephemeral: true });
             return;
@@ -27,9 +28,9 @@ export default class ServerStatus extends Command {
         if(client.user !== null) {
             if(serverInfo.online) {
                 await cmd.reply({ embeds: [
-                    new EmbedBuilder()
+                    new MessageEmbed()
                         .setTitle("Server status")
-                        .setColor(Colors.Blue)
+                        .setColor("BLUE")
                         .addFields(
                             { name: "IP", value: config.ip },
                             { name: "Port", value: String(config.port) },
@@ -39,7 +40,7 @@ export default class ServerStatus extends Command {
                 ]});
             } else {
                 await cmd.reply({ 
-                    content: message("cant-fetch-infos", [config.discord.emojis.risisinge ?? "!"]) 
+                    content: message("server-offline"), ephemeral: true
                 });
             }
         }

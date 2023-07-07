@@ -2,7 +2,7 @@ import chalk from "chalk"
 import moment from "moment"
 
 export default {
-    timestamp: function(thread = "Discord") {
+    timestamp: function(thread: string) {
         return `[${moment().format('HH:mm:ss')}] [${thread} Thread]`;
     },
 

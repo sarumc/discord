@@ -1,5 +1,12 @@
-import { ChatInputCommandInteraction, GuildMember, TextInputStyle } from "discord.js";
-import { ActionRowBuilder, ModalBuilder, SlashCommandBuilder, TextInputBuilder} from "@discordjs/builders";
+import {
+    CommandInteraction,
+    GuildMember,
+    MessageActionRow,
+    Modal,
+    ModalActionRowComponent,
+    TextInputComponent
+} from "discord.js";
+import { SlashCommandBuilder } from "@discordjs/builders";
 import { message } from "../../utils/Utils";
 
 import Command from "../Command";
@@ -13,7 +20,7 @@ export default class RussianCaster extends Command {
         .setName(message("cmd-russiancaster-name"))
         .setDescription(message("cmd-russiancaster-desc"))
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.member instanceof GuildMember) {
             if(!cmd.member.roles.cache.has(config.discord.roles.staff)) {
                 await cmd.reply({
@@ -25,23 +32,23 @@ export default class RussianCaster extends Command {
             }
         }
         
-        const modal = new ModalBuilder()
+        const modal = new Modal()
             .setTitle(message("cmd-russiancaster-modal-title"))
             .setCustomId(config.discord.interactions["russian-caster"])
             .addComponents(
-                new ActionRowBuilder<TextInputBuilder>().addComponents(
-                    new TextInputBuilder()
+                new MessageActionRow<ModalActionRowComponent>().addComponents(
+                    new TextInputComponent()
                         .setCustomId("title")
-                        .setStyle(TextInputStyle.Short)
+                        .setStyle("SHORT")
                         .setRequired(false)
                         .setLabel(message("cmd-russiancaster-modal-input-title-label"))
                         .setPlaceholder(message("cmd-russiancaster-modal-input-title-placeholder"))
                 ),
 
-                new ActionRowBuilder<TextInputBuilder>().addComponents(
-                    new TextInputBuilder()
+                new MessageActionRow<ModalActionRowComponent>().addComponents(
+                    new TextInputComponent()
                         .setCustomId("choices")
-                        .setStyle(TextInputStyle.Paragraph)
+                        .setStyle("SHORT")
                         .setRequired(true)
                         .setLabel(message("cmd-russiancaster-modal-input-choices-label"))
                         .setPlaceholder(message("cmd-russiancaster-modal-input-choices-placeholder"))

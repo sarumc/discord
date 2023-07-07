@@ -4,14 +4,15 @@
     "need-text-channel": "You need to use this command on a text channel",
 
     "reboot": "I got reboot by <@{userId}>...",
+    "server-offline": "Server is offline, i can't fetch usefull informations about it",
 
     "self-sanctions": "You can't apply any sanctions (ban, kick, timeout...) to yourself",
     "staff-sanctions": "You can't apply any sanctions (ban, kick, timeout...) to another staff",
 
     "command-not-found": "This command cannot be found ! Press /help to get the list of commands !",
+    "tickets-already-setup": "Tickets panel is already setup !",
 
     "welcome-image": "https://cdn.discordapp.com/attachments/988889015442878494/1009768720056463360/cdf09b00aea778cb509aafc4cccc4e77.png",
-    "cant-fetch-infos": "The server is offline i can't fetch usefull informations about it, try later {emojis}",
     
     "bulk-delete": "<@{cmd.user.id}> bulk deleted {number} messages in <#{channel.id}>",
     "cant-bulk-channel": "You don't have the permissions to bulk delete a channel",
@@ -53,6 +54,9 @@
 
     "cmd-reboot-name": "reboot",
     "cmd-reboot-desc": "Reboot the bot",
+
+    "cmd-reload-name": "reload",
+    "cmd-reload-desc": "Reload all commands",
 
     "cmd-ping-name": "ping",
     "cmd-ping-desc": "Get bot's and API's latencies",
@@ -97,6 +101,15 @@
     "cmd-timeout-options-reason-desc": "The reason of the timeout",
     "cmd-timeout-options-ing-name": "ing",
     "cmd-timeout-options-ing-desc": "Choose to apply this sanction in game by settings this parameter to true",
+
+    "cmd-tickets-name": "tickets",
+    "cmd-tickets-desc":  "Manage tickets system",
+    "cmd-tickets-sub-setup-name": "setup",
+    "cmd-tickets-sub-setup-desc": "Setup the tickets system",
+    "cmd-tickets-sub-setup-options-channel-name": "channel",
+    "cmd-tickets-sub-setup-options-channel-desc": "The channel where you want to setup the tickets panel",
+    "cmd-tickets-sub-close-name": "close",
+    "cmd-tickets-sub-close-desc": "Close the ticket",
 
     "event-guildmemberadd-welcome": "Welcome among us <@{userId}> !",
     "event-guildmemberadd-message": [

@@ -1,5 +1,9 @@
-import { ChannelType, ChatInputCommandInteraction, Colors, Guild, GuildMember } from "discord.js";
-import { getFormattedDate, getMinecraftUsername, linearSearch, message } from "../../utils/Utils";
+import {
+    CommandInteraction,
+    GuildMember,
+    MessageEmbed
+} from "discord.js";
+import {getFormattedDate, getMinecraftUsername, message, sendToHorus} from "../../utils/Utils";
 import { EmbedBuilder, SlashCommandBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
@@ -35,9 +39,9 @@ export default class Kick extends Command {
             .setRequired(false)
         )
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.member instanceof GuildMember) {
-            if(!cmd.member.permissions.has("KickMembers")) {
+            if(!cmd.member.permissions.has("KICK_MEMBERS")) {
                 await cmd.reply({
                     content: message("missing-permissions"),
                     ephemeral: true
@@ -61,41 +65,39 @@ export default class Kick extends Command {
                         if(!ing) {
                             const id = config.discord.channels.horus;
                             const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
-                            if(horus?.type !== ChannelType.GuildText) return;
+                            if(horus?.type !== "GUILD_TEXT") return;
             
                             if(!horus) {
                                 Logger.error(`${id} is not a text channel of the Hoku guild`);
                                 return;
                             }
             
-                            horus.send({ embeds: [
-                                new EmbedBuilder()
-                                    .setTitle(message("kick-message", [user.id ?? "unknown"]))
-                                    .addFields(
-                                        { name: `Reason`, value: `${reason}`},
-                                        { name: "Mods", value: `<@${cmd.member.id}>` },
-                                        { name: "Platform", value: "Discord" }
-                                    )
-                                    .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-                                    .setColor(Colors.Blue)
-                                ],
-                            })
+                            await sendToHorus(new MessageEmbed()
+                                .setTitle(message("kick-message", [user.id ?? "unknown"]))
+                                .addFields(
+                                    {name: `Reason`, value: `${reason}`},
+                                    {name: "Mods", value: `<@${cmd.member.id}>`},
+                                    {name: "Platform", value: "Discord"}
+                                )
+                                .setFooter({text: `ID : ${user.id} ・ ${getFormattedDate()}`})
+                                .setColor("BLUE")
+                            )
         
-                            user.send({ embeds: [
-                                new EmbedBuilder()
+                            await user.send({ embeds: [
+                                new MessageEmbed()
                                     .setTitle(message("player-kick-message"))
-                                    .setImage(user.avatarURL())
+                                    .setImage(<string>user.avatarURL())
                                     .addFields(
                                         { name: `Reason`, value: `${reason ?? "No reason provided"}`}, 
                                         { name: "Mods", value: `<@${cmd.member.id}>` },
                                         { name: "Platform", value: "Discord" }
                                     )
                                     .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-                                    .setColor(Colors.Blue)
+                                    .setColor("BLUE")
                                 ],
                             })
         
-                            cmd.reply({ content: message("kick-message", [user.id ?? "unknown"]), ephemeral: true });
+                            await cmd.reply({ content: message("kick-message", [user.id ?? "unknown"]), ephemeral: true });
     
                             cmd.guild?.members.fetch(user.id).then((member) => {
                                 member.kick().catch((err) => Logger.error(err));
@@ -110,7 +112,7 @@ export default class Kick extends Command {
                                 await client.connect("host", config.rcon.port, options)
                                 await client.login("pass", options)
                     
-                                const message = await client.execute(`/kick ${getMinecraftUsername(user)} ${reason}` ?? "")
+                                const message = await client.execute(`/kick ${(await getMinecraftUsername(user))} ${reason}` ?? "")
                                 Logger.debug(message)
                     
                                 client.close()

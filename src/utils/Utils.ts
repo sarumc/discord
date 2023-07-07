@@ -2,7 +2,8 @@ import messages from "../../resources/messages.json";
 import Logger from "./Logger";
 
 import * as config from "../../resources/config.json";
-import { User } from "discord.js";
+import {Message, MessageEmbed, User} from "discord.js";
+import Client from "../Client";
 
 export function linearSearch(arr: string[], value: any) : boolean {
     for(let i: number = 0; i < arr.length; i++) {
@@ -56,4 +57,18 @@ export async function fetchBedrockServer(ip: string) {
 
 export async function getMinecraftUsername(user: User) {
     return "oui";
+}
+
+export async function sendToHorus(msg: MessageEmbed | string) {
+    const id = config.discord.channels.horus;
+    const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
+    if(horus?.type !== "GUILD_TEXT") return;
+
+    if(!horus) {
+        Logger.error(`${id} is not a text channel of the Hoku guild`);
+        return;
+    }
+
+    if(msg instanceof MessageEmbed) await horus.send({ embeds: [msg] });
+    else await horus.send({ content: msg })
 }

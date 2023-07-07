@@ -1,4 +1,4 @@
-import { ChannelType, ChatInputCommandInteraction, Guild, GuildMember } from "discord.js";
+import {CommandInteraction, GuildMember} from "discord.js";
 import { linearSearch, message } from "../../utils/Utils";
 import { SlashCommandBuilder } from "@discordjs/builders";
 
@@ -29,9 +29,9 @@ export default class Clean extends Command {
             .setRequired(false)
         )
 
-    public async run(cmd: ChatInputCommandInteraction) : Promise<void> {
+    public async run(cmd: CommandInteraction) : Promise<void> {
         if(cmd.member instanceof GuildMember) {
-            if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id) || !cmd.member.roles.cache.has(config.discord.roles.mods)) {
+            if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id)) {
                 await cmd.reply({
                     content: message("missing-permissions"),
                     ephemeral: true
@@ -41,7 +41,7 @@ export default class Clean extends Command {
             }
 
             try {
-                if(cmd.channel?.type == ChannelType.GuildText) {
+                if(cmd.channel?.type == "GUILD_TEXT") {
                     const user = cmd.options.getUser(message("cmd-clean-options-user-name"))
                     const number = cmd.options.getNumber(message("cmd-clean-options-count-name")) ?? 10;
                     const builder = new StringBuilder(); 
@@ -81,14 +81,14 @@ export default class Clean extends Command {
                     }
     
                     Logger.debug(builder.toString());
-                    cmd.reply({content: builder.toString(), ephemeral: true})
+                    await cmd.reply({content: builder.toString(), ephemeral: true})
                 } else {
                     await cmd.reply({ content: message("need-text-channel"), ephemeral: true });
                     return;
                 }
             } catch (ex) {
                 Logger.error(message("error-bulk-delete", [String(ex) ?? "Unknown"]))
-                cmd.reply({ content: message("error-bulk-delete", [String(ex) ?? "Unknown"]), ephemeral: true })
+                await cmd.reply({ content: message("error-bulk-delete", [String(ex) ?? "Unknown"]), ephemeral: true })
             }
         }
     }
