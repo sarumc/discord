@@ -7,7 +7,10 @@ WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm install
 
-# Copy all files:
-COPY . .
+# Give permissions to starting script
+RUN chmod +x ./start.sh
 
-CMD npm run start
+# Copy all files:
+COPY ../scripts .
+
+CMD ["./start.sh"]
