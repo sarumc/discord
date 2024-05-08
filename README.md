@@ -49,9 +49,9 @@ The part that direclty affect the moderators.
 
 #### Commands
 
-- [ ]  Ban
-- [ ]  Kick
-- [ ]  Clean
+- [x]  Ban
+- [x]  Kick
+- [x]  Clean
 - [ ]  Timeout
 
 #### Services
