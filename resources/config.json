@@ -1,5 +1,5 @@
 {
-    "token": "OTU5MTM4ODkxODY3MjQ2Njgy.GjKEuN.YbCnkRZzIgn1u47zbBVqztvrfYqjV8kTtwN5qc",
+    "token": "MTIzOTEyOTE4ODAyNDMyNDEzNg.GtSUcZ.nYhkTkkPeC63yyQGgPs0SVHfsTR6Gb9Cpsa2pU",
     "ip": "mcpe.plutonium.best",
     "port": 19132,
 
@@ -12,31 +12,31 @@
     "query_api": "https://api.mcsrvstat.us/bedrock/2",
 
     "discord": {
-        "community_guild": "948682243612754000",
-        "staff_guild": "1122967823094911029",
+        "community_guild": "1236062003819450418",
+        "staff_guild": "1236062694164135936",
 
         "channels": {
-            "cm_general": "1076912542514937957",
-            "cm_commands": "1009770673310285875",
-            "tickets": "988895685032173618",
+            "cm_general": "1236062004876410952",
+            "cm_commands": "1236062004876410954",
+            "tickets": "1236062004876410958",
 
-            "staff_general": "",
-            "staff_commands": "",
-            "horus": "1122967824336429116"
+            "staff_general": "1236062694574919764",
+            "staff_commands": "1236062694574919766",
+            "horus": "1236062694574919761"
         },
 
         "categories": {
-            "tickets": "1126503485026869278"
+            "tickets": "1236062004876410956"
         },
 
         "roles": {
-            "owner": "1122967823396905104",
-            "admin": "1122967823396905103",
-            "mods": "988912399811756033",
-            "helper": "1122967823384313879",
-            "staff": "1007766434862084187",
+            "owner": "1236062003924172956",
+            "admin": "1236062003924172955",
+            "mods": "1236062003894816910",
+            "helper": "1236062003894816909",
+            "staff": "1236062003894816908",
 
-            "team": "1122967823384313882"
+            "team": "1236062003894816903"
         },
 
         "emojis": {
@@ -47,7 +47,7 @@
             "staff-applications": "modal_0:staff-applications:",
             "russian-caster": "modal_1:russian-caster:",
             "report-button": "button_0:report",
-            "partner-button":  "button_1:partner",
+            "partner-button": "button_1:partner",
             "help-button": "button_2:help"
         },
 
