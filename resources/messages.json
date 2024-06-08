@@ -12,7 +12,7 @@
     "command-not-found": "This command cannot be found ! Press /help to get the list of commands !",
     "tickets-already-setup": "Tickets panel is already setup !",
 
-    "welcome-image": "https://cdn.discordapp.com/attachments/988889015442878494/1009768720056463360/cdf09b00aea778cb509aafc4cccc4e77.png",
+    "welcome-image": "",
     
     "bulk-delete": "<@{cmd.user.id}> bulk deleted {number} messages in <#{channel.id}>",
     "cant-bulk-channel": "You don't have the permissions to bulk delete a channel",
