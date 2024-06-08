@@ -22,7 +22,7 @@ The part that affect all users.
 - [x]  Multiple bot status.
 - [x]  Welcome message in general.
 - [x]  DM message about link system when first join.
-- [ ]  Appropriate permissions to disable default discord cmd.
+- [x]  Appropriate permissions to disable default discord cmd.
 - [ ]  Apply rank booster in minecraft when boosting the server.
 - [ ]  Status of the server updating every 10 min in status channel.
 - [ ]  Natural Language Processing to detect based on prediction the alt of a ban user account.
@@ -35,7 +35,6 @@ The part that direclty affect the community.
 
 - [x]  Help
 - [x]  Ping
-- [ ]  Link
 - [x]  Server status
 
 #### Services
@@ -49,15 +48,15 @@ The part that direclty affect the moderators.
 
 #### Commands
 
-- [x]  Ban
-- [x]  Kick
+- [ ]  Ban
+- [ ]  Kick
 - [x]  Clean
 - [ ]  Timeout
 
 #### Services
 
 - [ ]  Ticket
-- [ ]  Giveaway
+- [x]  Giveaway (by another bot)
 - [x]  RCON communication
 - [ ]  Staff application
 
