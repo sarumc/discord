@@ -44,6 +44,8 @@ export default abstract class Command {
     }
 
     protected async validatePermissions(cmd: CommandInteraction): Promise<boolean> {
+        if(this.requiredRoles.length === 0) return true;
+
         const member = cmd.member as GuildMember;
         const hasPermission = this.requiredRoles.some(role => member.roles.cache.has(role));
 
