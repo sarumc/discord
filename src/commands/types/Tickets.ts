@@ -55,9 +55,7 @@ export default class Tickets extends Command {
         }
 
         const channel = cmd.options.getChannel(message("cmd-tickets-sub-setup-options-channel-name"));
-        if (!channel || channel.type !== "GUILD_TEXT") {
-            return;
-        }
+        if (!channel || channel.type !== "GUILD_TEXT") return;
 
         await channel.send({
             embeds: [
