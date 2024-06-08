@@ -13,7 +13,7 @@
 
     "discord": {
         "community_guild": "1236062003819450418",
-        "staff_guild": "1236062694574919761",
+        "staff_guild": "1236062694164135936",
 
         "channels": {
             "cm_general": "1236062004876410952",
@@ -45,7 +45,6 @@
 
         "interactions": {
             "staff-applications": "modal_0:staff-applications:",
-            "russian-caster": "modal_1:russian-caster:",
             "report-button": "button_0:report",
             "partner-button": "button_1:partner",
             "help-button": "button_2:help"

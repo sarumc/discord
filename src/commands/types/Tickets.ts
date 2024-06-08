@@ -1,13 +1,9 @@
 import { CommandInteraction, MessageActionRow, MessageButton, MessageEmbed } from "discord.js";
 import { getFormattedDate, message, sendToHorus } from "../../utils/Utils";
-import {
-    SlashCommandAssertions,
-    SlashCommandBuilder,
-    SlashCommandOptionsOnlyBuilder,
-    SlashCommandSubcommandsOnlyBuilder
-} from "@discordjs/builders";
+import { SlashCommandBuilder, SlashCommandSubcommandsOnlyBuilder } from "@discordjs/builders";
 import Command from "../Command";
 import * as config from "../../../resources/config.json";
+import Logger from "../../utils/Logger";
 
 export default class Tickets extends Command {
     public readonly usage = `/${message("cmd-tickets-name")}`;
@@ -55,7 +51,7 @@ export default class Tickets extends Command {
         }
 
         const channel = cmd.options.getChannel(message("cmd-tickets-sub-setup-options-channel-name"));
-        if (!channel || channel.type !== "GUILD_TEXT") return;
+        if (!channel || channel.type !== "GUILD_TEXT" || channel.id !== config.discord.channels.tickets) return;
 
         await channel.send({
             embeds: [
