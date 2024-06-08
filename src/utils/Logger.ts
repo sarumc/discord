@@ -6,23 +6,39 @@ export default {
         return `[${moment().format('HH:mm:ss')}] [${thread} Thread]`;
     },
 
-    info: function (content: string, thread = "Discord") {
-        content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
-        console.log(`${this.timestamp(thread)} ${chalk.green('[INFO]')} : ${content}`);
+    info: function (content: string | any, thread = "Discord") {
+        if (typeof content === 'string') {
+            content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
+            console.log(`${this.timestamp(thread)} ${chalk.green('[INFO]')} : ${content}`);
+        } else {
+            console.log(`${this.timestamp(thread)} ${chalk.green('[INFO]')} : ${content}`);
+        }
     },
 
-    error: function (content: string, thread = "Discord") {
-        content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
-        console.log(`${this.timestamp(thread)} ${chalk.red('[ERROR]')} : ${content}`);
+    error: function (content: string | any, thread = "Discord") {
+        if (typeof content === 'string') {
+            content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
+            console.log(`${this.timestamp(thread)} ${chalk.red('[ERROR]')} : ${content}`);
+        } else {
+            console.log(`${this.timestamp(thread)} ${chalk.red('[ERROR]')} : ${content}`);
+        }
     },
 
-    warn: function (content: string, thread = "Discord") {
-        content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
-        console.log(`${this.timestamp(thread)} ${chalk.redBright('[WARNING]')} : ${content}`);
+    warn: function (content: string | any, thread = "Discord") {
+        if (typeof content === 'string') {
+            content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
+            console.log(`${this.timestamp(thread)} ${chalk.redBright('[WARNING]')} : ${content}`);
+        } else {
+            console.log(`${this.timestamp(thread)} ${chalk.redBright('[WARNING]')} : ${content}`);
+        }
     },
 
-    debug: function (content: string, thread = "Discord") {
-        content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
-        console.log(`${this.timestamp(thread)} ${chalk.yellow('[DEBUG]')} : ${content}`);
+    debug: function (content: string | any, thread = "Discord") {
+        if (typeof content === 'string') {
+            content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
+            console.log(`${this.timestamp(thread)} ${chalk.yellow('[DEBUG]')} : ${content}`);
+        } else {
+            console.log(`${this.timestamp(thread)} ${chalk.yellow('[DEBUG]')} : ${content}`);
+        }
     }
 }
