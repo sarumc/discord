@@ -23,7 +23,7 @@ export default class Ready extends Event {
         // TODO : status of the sever updating every 10min, in the channel status
 
         Logger.info(`${client.user?.tag} has been enabled`);
-        await sendToHorus("I'M BACK BABY, READY TO WORK !");
+        // await sendToHorus("I'M BACK BABY, READY TO WORK !");
     }
 
     private async firstStatus() {
