@@ -6,6 +6,7 @@ import Logger from "../../utils/Logger";
 
 import * as config from "../../../resources/config.json"
 import * as mcUtil from "minecraft-server-util";
+import {sendToHorus} from "../../utils/Utils";
 
 const client: Client = Client.instance;
 
@@ -22,6 +23,7 @@ export default class Ready extends Event {
         // TODO : status of the sever updating every 10min, in the channel status
 
         Logger.info(`${client.user?.tag} has been enabled`);
+        await sendToHorus("I'M BACK BABY, READY TO WORK !");
     }
 
     private async firstStatus() {
