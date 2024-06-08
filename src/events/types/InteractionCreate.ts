@@ -45,29 +45,6 @@ export default class InteractionCreate extends Event {
             await ticket.channel.setName(channelName.toString());
 
             return;
-        } else if(interaction.isModalSubmit()) {
-            switch(interaction.customId) {
-                case config.discord.interactions["russian-caster"]:
-                    const title = interaction.fields.getTextInputValue("title");
-                    const choices = interaction.fields.getTextInputValue("choices").split("\n").map(c => c.trim()).filter(c => c.length > 0);
-                    const choice = choices[Math.floor(Math.random() * choices.length)];
-
-                    await interaction.reply({
-                        embeds: [new MessageEmbed()
-                            .setTitle(title.length < 1 ? "" : title)
-                            .setDescription(message("event-interactioncreate-caster-embed", [
-                                choices.map(c => `- \`${c}\``).join(" ;\n"),
-                                choice
-                            ]))
-                            .setColor("BLUE")
-                        ]
-                    });
-                    break;
-            }
-
-
-
-            return;
         }
     }
 }
