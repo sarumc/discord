@@ -24,7 +24,7 @@ export default class CommandManager {
     
                 const command = this.commands.get(interaction.commandName);
     
-                if (command) command.run(interaction);
+                if (command) await command.execute(interaction);
             });
         })
     }

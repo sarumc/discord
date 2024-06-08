@@ -1,42 +1,39 @@
-import {linearSearch, message, sendToHorus} from "../../utils/Utils";
-import { SlashCommandBuilder } from "@discordjs/builders";
-
+import { message, sendToHorus } from "../../utils/Utils";
+import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
+import { CommandInteraction } from "discord.js";
 import Command from "../Command";
-import Client from "../../Client";
 import Logger from "../../utils/Logger";
-
 import * as config from "../../../resources/config.json";
-import {CommandInteraction} from "discord.js";
 
 export default class Reboot extends Command {
     public readonly usage = `/${message("cmd-reboot-name")}`;
 
-    public readonly slashCommand = new SlashCommandBuilder()
+    protected readonly requiredRoles: string[] = [config.discord.roles.owner];
+
+    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
         .setName(message("cmd-reboot-name"))
         .setDescription(message("cmd-reboot-desc"))
+    ;
 
-    public async run(cmd: CommandInteraction) : Promise<void> {
-        if(!linearSearch(Client.instance.getTeam(), cmd.member?.user.id)) {
-            await cmd.reply({
-                content: message("missing-permissions"),
-                ephemeral: true
-            })
+    public async run(cmd: CommandInteraction): Promise<void> {
+        const { user } = cmd;
 
-            return;
+        try {
+            await this.reboot(cmd);
+        } catch (error) {
+            Logger.error(`Failed to reboot: ${error}`);
+            await cmd.reply({ content: message("reboot-failed"), ephemeral: true });
         }
+    }
 
-        if(cmd.channelId != config.discord.channels.cm_commands) {
-            await cmd.reply({ content: message("not-in-commands", [config.discord.channels.cm_commands ?? ""]), ephemeral: true });
-            return;
-        }
+    private async reboot(cmd: CommandInteraction): Promise<void> {
+        const { user } = cmd;
 
-        await sendToHorus(message("reboot", [cmd.user.id ?? "Unknown"])).then(() => {
-            Logger.warn(message("reboot", [cmd.user.id ?? "Unknown"]));
+        await sendToHorus(message("reboot", [user.id ?? "Unknown"]));
+        Logger.warn(message("reboot", [user.id ?? "Unknown"]));
 
-            cmd.client.destroy();
-            process.exit(1);
-        })
-
-        await cmd.reply({ content: message("reboot", [cmd.user.id ?? "Unknown"]) })
+        await cmd.reply({ content: message("reboot", [user.id ?? "Unknown"]) });
+        cmd.client.destroy();
+        process.exit(1);
     }
 }
