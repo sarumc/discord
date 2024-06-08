@@ -18,17 +18,14 @@
     "cant-bulk-channel": "You don't have the permissions to bulk delete a channel",
     "error-bulk-delete": "An error occured while bulk deleting in a channel : {String(ex)}",
 
-    "kick-message": "<@{userId}> has been kicked from the server",
+    "kick-message": "{username} has been kicked from the server",
     "player-kick-message": "You have been kicked from the server",
 
-    "ban-message": "<@{userId}> has been banned from the server",
+    "ban-message": "{username} has been banned from the server",
     "player-ban-message": "You have been banned from the server",
 
-    "unban-message": "<@{userId}> has been unbanned",
-    "player-unban-message": "You have been unbanned",
-
-    "timeout-message": "",
-    "player-timeout-message": "",
+    "timeout-message": "{username} has been timeout from the server",
+    "player-timeout-message": "You have been timeout from the server",
 
     "cmd-russiancaster-name": "russian-caster",
     "cmd-russiancaster-desc": "Choose a random value from a list of elements",

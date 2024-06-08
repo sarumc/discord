@@ -24,7 +24,6 @@ The part that affect all users.
 - [x]  DM message about link system when first join.
 - [x]  Appropriate permissions to disable default discord cmd.
 - [ ]  Apply rank booster in minecraft when boosting the server.
-- [ ]  Status of the server updating every 10 min in status channel.
 - [ ]  Natural Language Processing to detect based on prediction the alt of a ban user account.
 
 ### Community
@@ -48,10 +47,10 @@ The part that direclty affect the moderators.
 
 #### Commands
 
-- [ ]  Ban
-- [ ]  Kick
+- [x]  Ban
+- [x]  Kick
 - [x]  Clean
-- [ ]  Timeout
+- [x]  Timeout
 
 #### Services
 

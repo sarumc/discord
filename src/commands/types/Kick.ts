@@ -1,4 +1,4 @@
-import { CommandInteraction, GuildMember, MessageEmbed } from "discord.js";
+import {CommandInteraction, GuildMember, MessageEmbed, User} from "discord.js";
 import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils";
 import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
 
@@ -37,21 +37,21 @@ export default class Kick extends Command {
         const reason = cmd.options.getString(message("cmd-kick-options-reason-name")) ?? "No reason provided";
         const ing = cmd.options.getBoolean(message("cmd-kick-options-ing-name")) ?? false;
 
-        if (!user || !(user instanceof GuildMember)) return;
+        if(!user) return;
 
-        if (user.roles.cache.has(config.discord.roles.staff) || !(cmd.member instanceof GuildMember) || user.id === cmd.member.id) {
-            await cmd.reply({ content: ("staff-sanctions") || message("self-sanctions"), ephemeral: true});
+        if (!(cmd.member instanceof GuildMember) || user.id === cmd.member?.id) {
+            await cmd.reply({ content: message("self-sanctions"), ephemeral: true });
             return;
         }
 
         if (!ing) {
             await this.handleKickAction(cmd, user, reason);
         } else {
-            await this.handleRconKick(cmd, user, reason);
+            await this.handleRconKick(user, reason);
         }
     }
 
-    private async handleKickAction(cmd: CommandInteraction, user: GuildMember, reason: string): Promise<void> {
+    private async handleKickAction(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
         const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus);
         if (!this.validateHorusChannel(horusChannel)) return;
 
@@ -75,10 +75,10 @@ export default class Kick extends Command {
         return true;
     }
 
-    private async sendKickMessageToHorus(cmd: CommandInteraction, user: GuildMember, reason: string): Promise<void> {
+    private async sendKickMessageToHorus(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
         if (cmd.member instanceof GuildMember && !cmd.member.partial) {
             await sendToHorus(new MessageEmbed()
-                .setTitle(message("kick-message", [user.id ?? "unknown"]))
+                .setTitle(message("kick-message", [user.username ?? "unknown"]))
                 .addFields(
                     {name: "Reason", value: reason},
                     {name: "Mods", value: `<@${cmd.member.id}>`},
@@ -90,13 +90,12 @@ export default class Kick extends Command {
         }
     }
 
-    private async sendKickMessageToUser(cmd: CommandInteraction, user: GuildMember, reason: string): Promise<void> {
+    private async sendKickMessageToUser(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
         if (cmd.member instanceof GuildMember && !cmd.member.partial) {
             await user.send({
                 embeds: [
                     new MessageEmbed()
                         .setTitle(message("player-kick-message"))
-                        .setImage(user.avatarURL() ?? "")
                         .addFields(
                             {name: "Reason", value: reason},
                             {name: "Mods", value: `<@${cmd.member.id}>`},
@@ -109,7 +108,7 @@ export default class Kick extends Command {
         }
     }
 
-    private async handleRconKick(cmd: CommandInteraction, user: GuildMember, reason: string): Promise<void> {
+    private async handleRconKick(user: User, reason: string): Promise<void> {
         try {
             const minecraftUsername = await getMinecraftUsername(user);
             await sendRCONCommand(`/kick ${minecraftUsername} ${reason}`);

@@ -1,4 +1,4 @@
-import { CommandInteraction, GuildMember, MessageEmbed } from "discord.js";
+import {CommandInteraction, GuildMember, MessageEmbed, User} from "discord.js";
 import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import Command from "../Command";
@@ -40,7 +40,7 @@ export default class Ban extends Command {
         const reason = cmd.options.getString(message("cmd-ban-options-reason-name")) || "No reason provided";
         const ing = cmd.options.getBoolean(message("cmd-ban-options-ing-name")) || false;
 
-        if (!user || !(user instanceof GuildMember)) return;
+        if (!user) return;
 
         if (!(cmd.member instanceof GuildMember) || user.id === cmd.member?.id) {
             await cmd.reply({ content: message("self-sanctions"), ephemeral: true });
@@ -54,14 +54,7 @@ export default class Ban extends Command {
         }
     }
 
-    private async handleBanAction(cmd: CommandInteraction, user: GuildMember, reason: string): Promise<void> {
-        const isStaff = user.roles.cache.has(config.discord.roles.staff) || user.roles.cache.has(config.discord.roles.team);
-
-        if (isStaff) {
-            await cmd.reply({ content: message("staff-sanctions"), ephemeral: true });
-            return;
-        }
-
+    private async handleBanAction(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
         const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus);
 
         if (!horusChannel || horusChannel.type !== "GUILD_TEXT") {
@@ -81,7 +74,7 @@ export default class Ban extends Command {
         }
     }
 
-    private async handleRconBan( user: GuildMember, reason: string): Promise<void> {
+    private async handleRconBan(user: User, reason: string): Promise<void> {
         try {
             const minecraftUsername = await getMinecraftUsername(user);
             await sendRCONCommand(`/ban ${minecraftUsername} ${reason}`);
@@ -90,7 +83,7 @@ export default class Ban extends Command {
         }
     }
 
-    private createBanEmbed(user: GuildMember, reason: string): MessageEmbed {
+    private createBanEmbed(user: User, reason: string): MessageEmbed {
         return new MessageEmbed()
             .setTitle(message("ban-message", [user.id ?? "unknown"]))
             .addFields(

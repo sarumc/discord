@@ -47,12 +47,12 @@ export default class GuildMemberAdd extends Event {
             "Thank you and welcome to our Discord community !"
         );
 
-        await general.send(message("event-guildmemberadd-welcome", [member.user.id ?? ""]))
+        /*await general.send(message("event-guildmemberadd-welcome", [member.user.id ?? ""]))
         await general.send({ embeds: [
             new MessageEmbed()
                 .setDescription(message("event-guildmemberadd-message"))
                 .setColor("BLUE")
             ],
-        })
+        })*/
     }
 }
