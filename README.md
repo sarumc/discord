@@ -52,7 +52,7 @@ The part that directly affect the moderators.
 
 #### Services
 
-- [ ]  Ticket
+- [x]  Ticket (by another bot)
 - [x]  Giveaway (by another bot)
 - [x]  RCON communication
 
