@@ -12,23 +12,20 @@
     "command-not-found": "This command cannot be found ! Press /help to get the list of commands !",
     "tickets-already-setup": "Tickets panel is already setup !",
 
-    "welcome-image": "https://cdn.discordapp.com/attachments/988889015442878494/1009768720056463360/cdf09b00aea778cb509aafc4cccc4e77.png",
+    "welcome-image": "",
     
     "bulk-delete": "<@{cmd.user.id}> bulk deleted {number} messages in <#{channel.id}>",
     "cant-bulk-channel": "You don't have the permissions to bulk delete a channel",
     "error-bulk-delete": "An error occured while bulk deleting in a channel : {String(ex)}",
 
-    "kick-message": "<@{userId}> has been kicked from the server",
+    "kick-message": "{username} has been kicked from the server",
     "player-kick-message": "You have been kicked from the server",
 
-    "ban-message": "<@{userId}> has been banned from the server",
+    "ban-message": "{username} has been banned from the server",
     "player-ban-message": "You have been banned from the server",
 
-    "unban-message": "<@{userId}> has been unbanned",
-    "player-unban-message": "You have been unbanned",
-
-    "timeout-message": "",
-    "player-timeout-message": "",
+    "timeout-message": "{username} has been timeout from the server",
+    "player-timeout-message": "You have been timeout from the server",
 
     "cmd-russiancaster-name": "russian-caster",
     "cmd-russiancaster-desc": "Choose a random value from a list of elements",
@@ -54,6 +51,7 @@
 
     "cmd-reboot-name": "reboot",
     "cmd-reboot-desc": "Reboot the bot",
+    "reboot-failed": "The reboot process failed. Please try again later or contact the support.",
 
     "cmd-reload-name": "reload",
     "cmd-reload-desc": "Reload all commands",

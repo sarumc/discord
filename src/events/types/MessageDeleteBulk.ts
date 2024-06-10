@@ -12,7 +12,7 @@ export default class MessageDelete extends Event {
     public description: string = "";
 
     public async run(msg: Message) : Promise<void> {
-        if (msg.author.bot) return;
+        // if (msg.author.bot) return;
 
         if(client.user !== null) {
             if(msg.channelId === config.discord.channels.tickets) {

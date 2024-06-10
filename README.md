@@ -9,7 +9,6 @@ This bot is designed in typescript to meet the growing demand for updates to the
 
 As part of our community development strategy, we've chosen to use discord, a social network popular with gamers of all kinds, which means we can target more people when we open our services. This bot will enable us to respond to certain user requests automatically, but also to manage and moderate these same users within the community server in order to spread order, joy and good humor, but above all the best gaming experience for users, even outside the game.
 
-
 ## Roadmap
 
 In order to optimize the development of this dear assistant, we will divide the categories into departments/sections.
@@ -22,49 +21,45 @@ The part that affect all users.
 - [x]  Multiple bot status.
 - [x]  Welcome message in general.
 - [x]  DM message about link system when first join.
-- [ ]  Appropriate permissions to disable default discord cmd.
+- [x]  Appropriate permissions to disable default discord cmd.
 - [ ]  Apply rank booster in minecraft when boosting the server.
-- [ ]  Status of the server updating every 10 min in status channel.
 - [ ]  Natural Language Processing to detect based on prediction the alt of a ban user account.
 
 ### Community
 
-The part that direclty affect the community.
+The part that directly affect the community.
 
 ### Commands
 
 - [x]  Help
 - [x]  Ping
-- [ ]  Link
 - [x]  Server status
 
 #### Services
 
 - [ ]  Link
 
-
 ### Moderation
 
-The part that direclty affect the moderators.
+The part that directly affect the moderators.
 
 #### Commands
 
 - [x]  Ban
 - [x]  Kick
 - [x]  Clean
-- [ ]  Timeout
+- [x]  Timeout
 
 #### Services
 
 - [ ]  Ticket
-- [ ]  Giveaway
+- [x]  Giveaway (by another bot)
 - [x]  RCON communication
-- [ ]  Staff application
 
 
 ### Administrations
 
-The part that direclty affect the administrators.
+The part that directly affect the administrators.
 
 #### Commands
 

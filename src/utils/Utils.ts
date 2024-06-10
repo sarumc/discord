@@ -2,17 +2,11 @@ import messages from "../../resources/messages.json";
 import Logger from "./Logger";
 
 import * as config from "../../resources/config.json";
-import {Message, MessageEmbed, User} from "discord.js";
+import {GuildMember, Message, MessageEmbed, User} from "discord.js";
 import Client from "../Client";
 
-export function linearSearch(arr: string[], value: any) : boolean {
-    for(let i: number = 0; i < arr.length; i++) {
-        if(arr[i] == value) {
-            return true;
-        }
-    }
-
-    return false;
+export function contains<T>(arr: T[], value: T): boolean {
+    return arr.includes(value);
 }
 
 export function message(key: keyof typeof messages, params: (string | number)[] = []) : string {
@@ -55,8 +49,8 @@ export async function fetchBedrockServer(ip: string) {
     }
 }
 
-export async function getMinecraftUsername(user: User) {
-    return "oui";
+export async function getMinecraftUsername(user: User | GuildMember) {
+    return "test";
 }
 
 export async function sendToHorus(msg: MessageEmbed | string) {
@@ -71,4 +65,20 @@ export async function sendToHorus(msg: MessageEmbed | string) {
 
     if(msg instanceof MessageEmbed) await horus.send({ embeds: [msg] });
     else await horus.send({ content: msg })
+}
+
+export async function sendRCONCommand(command: string, ...parameters: string[]): Promise<void> {
+    const { RCON } = require('minecraft-server-util'); // Import RCON from 'minecraft-server-util'
+
+    const client = new RCON(config.ip, { port: config.rcon.port, password: config.rcon.password });
+
+    try {
+        await client.connect();
+        const message = await client.execute(command + " " + parameters.join(" "));
+        Logger.debug(message);
+    } catch (error) {
+        Logger.error(error);
+    } finally {
+        client.close();
+    }
 }
