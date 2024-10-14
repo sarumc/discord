@@ -6,17 +6,12 @@ import EventManager from "./events/EventManager";
 import CommandManager from "./commands/CommandManager";
 
 import * as config from "../resources/config.json";
-import { TicketManager } from "discord-tickets";
-
-import { AntiRaidManager } from "discord-antiraid";
 
 export default class Client extends Discord {
 
     public static instance: Client;
     public readonly eventMgr: EventManager;
     public readonly cmdMgr: CommandManager;
-    public readonly ticketMgr: TicketManager;
-    public readonly raidMgr: AntiRaidManager;
 
     constructor(token: string) {
         super({
@@ -36,38 +31,6 @@ export default class Client extends Discord {
 
         this.eventMgr = new EventManager();
         this.cmdMgr = new CommandManager();
-
-        this.raidMgr = new AntiRaidManager(this, {
-           enabled: false, // Because it causes crashes sometimes
-           events: [
-               "channelCreate",
-               "channelDelete",
-               "roleCreate",
-               "roleDelete",
-               "guildBanAdd",
-               "guildBanRemove",
-               "guildMemberRemove",
-               "threadCreate",
-               "threadDelete",
-           ],
-
-            exemptedRoles: [],
-            exemptedUsers: Client.instance.getTeam(),
-            rateLimit: 2,
-            time: 30000,
-            sanction: "ban",
-            reason: "Anti-raid manager"
-        });
-
-        this.ticketMgr = new TicketManager(this, {
-            enabled: true,
-            parentId: config.discord.categories.tickets,
-            staffRole: config.discord.roles.staff,
-            closeParentId: config.discord.categories.tickets,
-            channelTopic: true,
-            storage: './resources/tickets.json',
-            ticketCache: true,
-        });
     }
 
     public async getCommunityGuild() : Promise<Guild> {

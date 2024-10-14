@@ -100,15 +100,6 @@
     "cmd-timeout-options-ing-name": "ing",
     "cmd-timeout-options-ing-desc": "Choose to apply this sanction in game by settings this parameter to true",
 
-    "cmd-tickets-name": "tickets",
-    "cmd-tickets-desc":  "Manage tickets system",
-    "cmd-tickets-sub-setup-name": "setup",
-    "cmd-tickets-sub-setup-desc": "Setup the tickets system",
-    "cmd-tickets-sub-setup-options-channel-name": "channel",
-    "cmd-tickets-sub-setup-options-channel-desc": "The channel where you want to setup the tickets panel",
-    "cmd-tickets-sub-close-name": "close",
-    "cmd-tickets-sub-close-desc": "Close the ticket",
-
     "event-guildmemberadd-welcome": "Welcome among us <@{userId}> !",
     "event-guildmemberadd-message": [
         "Hoku is a network of Minecraft Bedrock Edition servers created from scratch by a group of friends with a common passion, monkeys.",
