@@ -1,68 +1,42 @@
-
 # Introduction
-
 A smart monkey design to help players in the community's discord server.
 
-This bot is designed in typescript to meet the growing demand for updates to the discord api, as discord.js is now the most up-to-date and widely used wrapper, making it easier to develop and maintain our system. What's more, the use of TypeScript is an advantage, because as a JavaScript overlay we can use the thousands or even millions of libraries and thus extend the possible novelties and functionalities ad infinitum... and everyone knows that TS > JS
+This bot is designed in typescript to meet the growing demand for updates to the discord api, as discord.js is now the most up-to-date and widely used wrapper, making it easier to develop and maintain our system. What's more, the use of TypeScript is an advantage, because as a JavaScript overlay we can use the thousands or even millions of libraries and thus extend the possible novelties and functionalities ad infinitum... and everyone knows that TS > JS.
+
+## Why Typescript and not Golang ?
+As I said, TypeScript is a better choice than JavaScript, but everything can make us think that Golang is a better choice over Typescript.
+Our choice is simple, 80% of the codebase was developped initially developed on typescript and for maintenance reasons, since only 2 people in the team knows how to dev in Go, it was better to use TypeScript.
+
+> [!NOTE]
+> "Go is faster"... we don't need to be fast there.
 
 ## Context
-
 As part of our community development strategy, we've chosen to use discord, a social network popular with gamers of all kinds, which means we can target more people when we open our services. This bot will enable us to respond to certain user requests automatically, but also to manage and moderate these same users within the community server in order to spread order, joy and good humor, but above all the best gaming experience for users, even outside the game.
 
-## Roadmap
+## Compilation
+To "build" this locally, you need to have NPM installed on your machine. Refer to the NPM documentation for more information.
 
-In order to optimize the development of this dear assistant, we will divide the categories into departments/sections.
+Here's how you can download it on Ubuntu/Debian : 
+```bash
+apt install npm
+```
 
-### Overall
+Then, install dependencies and run the project:
+```bash
+npm install
+npm start
+```
 
-The part that affect all users.
+## Docker
+You can also use Docker for this project, which ensures a consistent build environment. The provided Dockerfile installs all necessary dependencies and sets up the environment.
 
-- [x]  Bot is pingable.
-- [x]  Multiple bot status.
-- [x]  Welcome message in general.
-- [x]  DM message about link system when first join.
-- [x]  Appropriate permissions to disable default discord cmd.
-- [ ]  Apply rank booster in minecraft when boosting the server.
-- [ ]  Natural Language Processing to detect based on prediction the alt of a ban user account.
+To build the Docker image:
+```
+podman build --build-arg TOKEN=<token> -t discord:latest .
+```
+Replace `<token>` with the desired TOKEN. Find it on the discord developer portal.
 
-### Community
-
-The part that directly affect the community.
-
-### Commands
-
-- [x]  Help
-- [x]  Ping
-- [x]  Server status
-
-#### Services
-
-- [ ]  Link
-
-### Moderation
-
-The part that directly affect the moderators.
-
-#### Commands
-
-- [x]  Ban
-- [x]  Kick
-- [x]  Clean
-- [x]  Timeout
-
-#### Services
-
-- [x]  Ticket (by another bot)
-- [x]  Giveaway (by another bot)
-- [x]  RCON communication
-
-
-### Administrations
-
-The part that directly affect the administrators.
-
-#### Commands
-
-- [x]  IP
-- [x]  Reload
-- [x]  Reboot
+To run the Docker container:
+```
+podman run -d discord
+```
