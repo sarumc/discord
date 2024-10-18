@@ -32,9 +32,8 @@ You can also use Docker for this project, which ensures a consistent build envir
 
 To build the Docker image:
 ```
-podman build --build-arg TOKEN=<token> -t discord:latest .
+podman build -t discord:latest .
 ```
-Replace `<token>` with the desired TOKEN. Find it on the discord developer portal.
 
 To run the Docker container:
 ```
