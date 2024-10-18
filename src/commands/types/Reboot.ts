@@ -16,8 +16,6 @@ export default class Reboot extends Command {
     ;
 
     public async run(cmd: CommandInteraction): Promise<void> {
-        const { user } = cmd;
-
         try {
             await this.reboot(cmd);
         } catch (error) {

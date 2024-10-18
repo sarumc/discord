@@ -1,5 +1,4 @@
 import {GuildMember, MessageEmbed, TextChannel} from "discord.js";
-import { message } from "../../utils/Utils";
 import Event, { EventName } from "../Event";
 
 import Client from "../../Client";

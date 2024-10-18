@@ -4,7 +4,7 @@ import Event from "./Event";
 
 export default class EventManager {
     constructor() {
-        new Promise(async(resolve, reject) => {
+        new Promise(async() => {
             const files = readdirSync(`${__dirname}/types`).filter(file => file.endsWith(".ts") || file.endsWith(".js"));
 
             for (const file of files) {

@@ -1,4 +1,3 @@
-import { Guild } from "discord.js";
 import Event, { EventName } from "../Event";
 
 import Client from "../../Client";
@@ -6,7 +5,6 @@ import Logger from "../../utils/Logger";
 
 import * as config from "../../../resources/config.json"
 import * as mcUtil from "minecraft-server-util";
-import {sendToHorus} from "../../utils/Utils";
 
 const client: Client = Client.instance;
 
@@ -16,7 +14,7 @@ export default class Ready extends Event {
 
     public once = true;
 
-    public async run(guild: Guild) : Promise<void> {
+    public async run() : Promise<void> {
         await client.cmdMgr.register();
         await this.firstStatus();
 

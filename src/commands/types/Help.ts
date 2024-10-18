@@ -1,9 +1,8 @@
-import { contains, message } from "../../utils/Utils";
+import { message } from "../../utils/Utils";
 import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
 import Client from "../../Client";
-import * as config from "../../../resources/config.json";
 import { CommandInteraction, MessageEmbed } from "discord.js";
 
 export default class Help extends Command {

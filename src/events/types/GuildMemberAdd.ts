@@ -1,4 +1,4 @@
-import {GuildMember, MessageEmbed} from "discord.js";
+import {GuildMember} from "discord.js";
 import { message } from "../../utils/Utils";
 import Event, { EventName } from "../Event";
 

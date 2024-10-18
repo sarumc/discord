@@ -1,4 +1,4 @@
-import {Client as Discord, Guild, Intents, PartialTypes } from "discord.js";
+import {Client as Discord, Guild, Intents } from "discord.js";
 import { version } from "../package.json";
 
 import Logger from "./utils/Logger";
@@ -41,7 +41,7 @@ export default class Client extends Discord {
         return await this.guilds.fetch(config.discord.staff_guild);
     }
 
-    public  getGuilds() : Promise<Guild>[] {
+    public getGuilds() : Promise<Guild>[] {
         return [this.getCommunityGuild(), this.getStaffGuild()];
     }
 

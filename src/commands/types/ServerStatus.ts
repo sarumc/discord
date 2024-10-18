@@ -3,7 +3,6 @@ import { fetchBedrockServer, message } from "../../utils/Utils";
 import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
 
 import Command from "../Command";
-import Client from "../../Client";
 import * as config from "../../../resources/config.json";
 
 export default class ServerStatus extends Command {

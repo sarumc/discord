@@ -1,7 +1,6 @@
-import { contains, message } from "../../utils/Utils";
+import { message } from "../../utils/Utils";
 import Client from "../../Client";
 import Command from "../Command";
-import * as config from "../../../resources/config.json";
 import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
 import { CommandInteraction, MessageEmbed } from "discord.js";
 

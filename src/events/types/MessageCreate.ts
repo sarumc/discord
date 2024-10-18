@@ -1,7 +1,6 @@
 import {Message, MessageEmbed} from "discord.js";
 import Event, { EventName } from "../Event";
 import Client from "../../Client";
-import { EmbedBuilder } from "@discordjs/builders";
 
 import * as config from "../../../resources/config.json";
 

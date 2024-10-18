@@ -2,7 +2,7 @@ import messages from "../../resources/messages.json";
 import Logger from "./Logger";
 
 import * as config from "../../resources/config.json";
-import {GuildMember, Message, MessageEmbed, User} from "discord.js";
+import {GuildMember, MessageEmbed, User} from "discord.js";
 import Client from "../Client";
 
 export function contains<T>(arr: T[], value: T): boolean {
@@ -50,7 +50,7 @@ export async function fetchBedrockServer(ip: string) {
 }
 
 export async function getMinecraftUsername(user: User | GuildMember) {
-    return "test";
+    return user.id;
 }
 
 export async function sendToHorus(msg: MessageEmbed | string) {

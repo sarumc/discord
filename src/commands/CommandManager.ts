@@ -9,7 +9,7 @@ export default class CommandManager {
     public readonly commands: Collection<string, Command> = new Collection();
 
     constructor() {
-        new Promise(async(resolve, reject) => {
+        new Promise(async() => {
             const files = readdirSync(`${__dirname}/types`).filter(file => file.endsWith(".ts") || file.endsWith(".js"));
 
             for (const file of files) {
@@ -40,7 +40,7 @@ export default class CommandManager {
     }
 
     public async unregister() : Promise<void> {
-        this.commands.forEach((value, key, map) => {
+        this.commands.forEach((value) => {
             delete require.cache[require.resolve(`./${value.className}.ts`)];
             this.commands.delete(value.name);
         })

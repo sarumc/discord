@@ -1,9 +1,8 @@
-import { CommandInteraction, GuildMember, TextChannel, User } from "discord.js";
-import { contains, message } from "../../utils/Utils";
+import { CommandInteraction, GuildMember, TextChannel } from "discord.js";
+import { message } from "../../utils/Utils";
 import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "@discordjs/builders";
 
 import Command from "../Command";
-import Client from "../../Client";
 import Logger from "../../utils/Logger";
 import StringBuilder from "../../utils/StringBuilder";
 
