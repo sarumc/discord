@@ -1,11 +1,11 @@
-import {Message, MessageEmbed} from "discord.js";
-import Event, { EventName } from "../Event";
-import Client from "../../Client";
+import { Message, EmbedBuilder, ChannelType, Colors } from "discord.js";
+import Event, { EventName } from "../Event.ts";
+import Client from "../../Client.ts";
 
-import * as config from "../../../resources/config.json";
-
+import * as config from "../../../resources/config.json" with { type: "json" };
 
 const client: Client = Client.instance;
+const conf = config.default;
 
 export default class MessageCreate extends Event {
     public name: EventName = "messageCreate";
@@ -16,15 +16,15 @@ export default class MessageCreate extends Event {
 
         if(client.user !== null) {
             if(msg.content.startsWith(`<@${client.user?.id}>`) || msg.content === `<@${client.user?.id}>`) {
-                const id = config.discord.channels.cm_commands;
+                const id = conf.discord.channels.cm_commands;
                 const commands = await (await Client.instance.getCommunityGuild()).channels.fetch(id);
-                if(commands?.type !== "GUILD_TEXT") return;
+                if(commands?.type !== ChannelType.GuildText) return;
 
                 await commands.send(`<@${msg.author.id}>`);
                 await commands.send({ embeds: [
-                    new MessageEmbed()
+                    new EmbedBuilder()
                         .setDescription(`Someone said in my ear that you were looking for my help in the channel :\n- <#${msg.channel.id}>.\n\nTo see all commands, type: \`/help\``)
-                        .setColor("BLUE")
+                        .setColor(Colors.Blue)
                 ]})
             }
         }

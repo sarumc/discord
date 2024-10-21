@@ -1,9 +1,9 @@
 import {Message} from "discord.js";
-import Event, { EventName } from "../Event";
-import Client from "../../Client";
+import Event, { EventName } from "../Event.ts";
+import Client from "../../Client.ts";
 
-import * as config from "../../../resources/config.json";
-import {sendToHorus} from "../../utils/Utils";
+import * as config from "../../../resources/config.json" with { type: "json" };
+import {sendToHorus} from "../../utils/Utils.ts";
 
 const client: Client = Client.instance;
 
@@ -15,8 +15,8 @@ export default class MessageDelete extends Event {
         // if (msg.author.bot) return;
 
         if(client.user !== null) {
-            if(msg.channelId === config.discord.channels.tickets) {
-                config.discord.tickets_setup = false;
+            if(msg.channelId === config.default.discord.channels.tickets) {
+                config.default.discord.tickets_setup = false;
                 await sendToHorus("Ticket panel set to false");
             }
         }

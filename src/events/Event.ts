@@ -9,5 +9,6 @@ export default abstract class Event {
 
     public readonly once: boolean = false;
 
+    // deno-lint-ignore no-explicit-any
     public abstract run(...args: any[]) : void;
 }

@@ -1,6 +1,6 @@
-import { readdirSync } from "fs";
-import Client from "../Client";
-import Event from "./Event";
+import { readdirSync } from "node:fs";
+import Client from "../Client.ts";
+import Event from "./Event.ts";
 
 export default class EventManager {
     constructor() {

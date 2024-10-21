@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "discord.js": "npm:discord.js@^14.16.3",
+    "minecraft-server-util": "npm:minecraft-server-util@^5.4.4"
+  }
+}

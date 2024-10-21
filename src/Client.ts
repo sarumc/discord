@@ -1,11 +1,10 @@
-import {Client as Discord, Guild, Intents } from "discord.js";
-import { version } from "../package.json";
+import {Client as Discord, Guild, Partials, GatewayIntentBits } from "discord.js";
 
-import Logger from "./utils/Logger";
-import EventManager from "./events/EventManager";
-import CommandManager from "./commands/CommandManager";
+import Logger from "./utils/Logger.ts";
+import EventManager from "./events/EventManager.ts";
+import CommandManager from "./commands/CommandManager.ts";
 
-import * as config from "../resources/config.json";
+import * as config from "../resources/config.json" with { type: "json" };
 
 export default class Client extends Discord {
 
@@ -16,16 +15,16 @@ export default class Client extends Discord {
     constructor(token: string) {
         super({
             intents: [
-                Intents.FLAGS.GUILDS, Intents.FLAGS.GUILD_MESSAGES, Intents.FLAGS.MESSAGE_CONTENT,
-                Intents.FLAGS.GUILD_INTEGRATIONS, Intents.FLAGS.GUILD_MEMBERS,
-                Intents.FLAGS.GUILD_MESSAGE_REACTIONS, Intents.FLAGS.GUILD_VOICE_STATES,
-                Intents.FLAGS.GUILD_BANS
+                GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
+                GatewayIntentBits.GuildIntegrations, GatewayIntentBits.GuildMembers,
+                GatewayIntentBits.GuildMessageReactions, GatewayIntentBits.GuildVoiceStates,
+                GatewayIntentBits.GuildModeration
             ],
 
-            partials: ["MESSAGE", "CHANNEL", "REACTION"]
+            partials: [Partials.Message, Partials.Channel, Partials.Reaction]
         });
 
-        Logger.info(`Starting ${this.user?.username == null ? "program" : this.user?.username} - current version: ${version}`);
+        Logger.info(`Starting ${this.user?.username == null ? "program" : this.user?.username} - current version: alpha`);
         Client.instance = this;
         this.login(token);
 
@@ -34,11 +33,11 @@ export default class Client extends Discord {
     }
 
     public async getCommunityGuild() : Promise<Guild> {
-        return await this.guilds.fetch(config.discord.community_guild);
+        return await this.guilds.fetch(config.default.discord.community_guild);
     }
 
     public async getStaffGuild() : Promise<Guild> {
-        return await this.guilds.fetch(config.discord.staff_guild);
+        return await this.guilds.fetch(config.default.discord.staff_guild);
     }
 
     public getGuilds() : Promise<Guild>[] {
@@ -46,6 +45,6 @@ export default class Client extends Discord {
     }
 
     public getTeam() : string[] {
-        return config.discord.team;
+        return config.default.discord.team;
     }
 }

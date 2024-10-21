@@ -1,13 +1,13 @@
-import messages from "../../resources/messages.json";
-import Logger from "./Logger";
+import messages from "../../resources/messages.json" with { type: "json" };
+import Logger from "./Logger.ts";
 
-import * as config from "../../resources/config.json";
-import {GuildMember, MessageEmbed, User} from "discord.js";
-import Client from "../Client";
+import * as config from "../../resources/config.json" with { type: "json" };
+import {GuildMember, EmbedBuilder, User, ChannelType} from "discord.js";
+import Client from "../Client.ts";
 
-export function contains<T>(arr: T[], value: T): boolean {
-    return arr.includes(value);
-}
+import { Rcon } from "https://deno.land/x/rcon_client@v2.1.0/mod.ts";
+
+const conf = config.default;
 
 export function message(key: keyof typeof messages, params: (string | number)[] = []) : string {
     const messageList: Record<string, string | string[]> = messages;
@@ -39,7 +39,7 @@ export async function fetchBedrockServer(ip: string) {
     if (!ip) Logger.error("Minecraft Bedrock IP not supplied");
 
     try {
-        const res = await fetch(config.query_api + `/${ip}`);
+        const res = await fetch(conf.query_api + `/${ip}`);
         if(!res.ok) Logger.error("Query request failed : " + res.status);
 
         return await res.json();
@@ -53,28 +53,30 @@ export async function getMinecraftUsername(user: User | GuildMember) {
     return user.id;
 }
 
-export async function sendToHorus(msg: MessageEmbed | string) {
-    const id = config.discord.channels.horus;
+export async function sendToHorus(msg: EmbedBuilder | string) {
+    const id = conf.discord.channels.horus;
     const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
-    if(horus?.type !== "GUILD_TEXT") return;
+    if(horus?.type !== ChannelType.GuildText) return;
 
     if(!horus) {
         Logger.error(`${id} is not a text channel of the Hoku guild`);
         return;
     }
 
-    if(msg instanceof MessageEmbed) await horus.send({ embeds: [msg] });
+    if(msg instanceof EmbedBuilder) await horus.send({ embeds: [msg] });
     else await horus.send({ content: msg })
 }
 
 export async function sendRCONCommand(command: string, ...parameters: string[]): Promise<void> {
-    const { RCON } = require('minecraft-server-util'); // Import RCON from 'minecraft-server-util'
-
-    const client = new RCON(config.ip, { port: config.rcon.port, password: config.rcon.password });
+    const client = new Rcon({
+        hostname: conf.ip,
+        port: conf.rcon.port,
+        password: conf.rcon.password
+    });
 
     try {
         await client.connect();
-        const message = await client.execute(command + " " + parameters.join(" "));
+        const message = await client.send(command + " " + parameters.join(" "));
         Logger.debug(message);
     } catch (error) {
         Logger.error(error);
