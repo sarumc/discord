@@ -1,9 +1,9 @@
-import { CommandInteraction, MessageEmbed } from "discord.js";
-import { fetchBedrockServer, message } from "../../utils/Utils";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
+import { CommandInteraction, EmbedBuilder, Colors } from "discord.js";
+import { fetchBedrockServer, message } from "../../utils/Utils.ts";
+import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
 
-import Command from "../Command";
-import * as config from "../../../resources/config.json";
+import Command from "../Command.ts";
+import * as config from "../../../resources/config.json" with { type: "json" };
 
 export default class ServerStatus extends Command {
     public readonly usage = `/${message("cmd-serverstatus-name")}`;
@@ -25,7 +25,7 @@ export default class ServerStatus extends Command {
     }
 
     private async fetchAndSendServerStatus(cmd: CommandInteraction): Promise<void> {
-        const serverInfo = await fetchBedrockServer(config.ip);
+        const serverInfo = await fetchBedrockServer(config.default.ip);
 
         if (serverInfo.online) {
             await this.sendServerStatus(cmd, serverInfo);
@@ -36,12 +36,12 @@ export default class ServerStatus extends Command {
 
     private async sendServerStatus(cmd: CommandInteraction, serverInfo: any): Promise<void> {
         await cmd.reply({ embeds: [
-            new MessageEmbed()
+            new EmbedBuilder()
                 .setTitle("Server status")
-                .setColor("BLUE")
+                .setColor(Colors.Blue)
                 .addFields(
-                    { name: "IP", value: config.ip },
-                    { name: "Port", value: String(config.port) },
+                    { name: "IP", value: config.default.ip },
+                    { name: "Port", value: String(config.default.port) },
                     { name: "Joueurs", value: `${serverInfo.players.online}/${serverInfo.players.max}`},
                     { name: "Version", value: serverInfo.version }
                 )

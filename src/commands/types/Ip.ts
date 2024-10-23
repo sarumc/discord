@@ -1,10 +1,10 @@
-import { CommandInteraction, MessageEmbed } from "discord.js";
-import { message } from "../../utils/Utils";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
+import { CommandInteraction, EmbedBuilder, Colors } from "discord.js";
+import { message } from "../../utils/Utils.ts";
+import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
 
-import Command from "../Command";
-import * as config from "../../../resources/config.json";
-import Client from "../../Client";
+import Command from "../Command.ts";
+import * as config from "../../../resources/config.json" with { type: "json" };
+import Client from "../../Client.ts";
 
 export default class Ip extends Command {
     public readonly usage = `/${message("cmd-ip-name")}`;
@@ -23,13 +23,13 @@ export default class Ip extends Command {
         await cmd.reply({ embeds: [embed] });
     }
 
-    private createServerInfoEmbed(): MessageEmbed {
-        return new MessageEmbed()
+    private createServerInfoEmbed(): EmbedBuilder {
+        return new EmbedBuilder()
             .setTitle("Server Information")
-            .setColor("BLUE")
+            .setColor(Colors.Blue)
             .addFields(
-                { name: "IP", value: config.ip },
-                { name: "Port", value: String(config.port) }
+                { name: "IP", value: config.default.ip },
+                { name: "Port", value: String(config.default.port) },
             )
         ;
     }

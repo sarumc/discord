@@ -5,7 +5,7 @@ import * as config from "../../resources/config.json" with { type: "json" };
 import {GuildMember, EmbedBuilder, User, ChannelType} from "discord.js";
 import Client from "../Client.ts";
 
-import { Rcon } from "https://deno.land/x/rcon_client@v2.1.0/mod.ts";
+// import { Rcon } from "https://deno.land/x/rcon_client@v2.1.0/mod.ts";
 
 const conf = config.default;
 
@@ -49,7 +49,7 @@ export async function fetchBedrockServer(ip: string) {
     }
 }
 
-export async function getMinecraftUsername(user: User | GuildMember) {
+export function getMinecraftUsername(user: User | GuildMember): string {
     return user.id;
 }
 
@@ -68,7 +68,7 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
 }
 
 export async function sendRCONCommand(command: string, ...parameters: string[]): Promise<void> {
-    const client = new Rcon({
+    /*const client = new Rcon({
         hostname: conf.ip,
         port: conf.rcon.port,
         password: conf.rcon.password
@@ -82,5 +82,5 @@ export async function sendRCONCommand(command: string, ...parameters: string[]):
         Logger.error(error);
     } finally {
         client.close();
-    }
+    }*/
 }

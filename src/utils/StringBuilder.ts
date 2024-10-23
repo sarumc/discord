@@ -1,3 +1,5 @@
+import { Buffer } from "node:buffer";
+
 export default class StringBuilder {
     private parts: string[];
 
@@ -119,23 +121,16 @@ export default class StringBuilder {
     }
 
     encode(encoding: "base64" | "hex"): void {
-        if (encoding === "base64") {
-            this.parts = this.parts.map(part => Buffer.from(part).toString("base64"));
-        } else if (encoding === "hex") {
-            this.parts = this.parts.map(part => Buffer.from(part).toString("hex"));
-        }
+        this.parts = this.parts.map(part => Buffer.from(part).toString(encoding));
     }
 
     decode(encoding: "base64" | "hex"): void {
-        if (encoding === "base64") {
-            this.parts = this.parts.map(part => Buffer.from(part, "base64").toString());
-        } else if (encoding === "hex") {
-            this.parts = this.parts.map(part => Buffer.from(part, "hex").toString());
-        }
+        this.parts = this.parts.map(part => Buffer.from(part, encoding).toString());
     }
 
-    clear(): void {
+    clear(): boolean {
         this.parts = [];
+        return this.parts.length === 0;
     }
 
     toString(): string {

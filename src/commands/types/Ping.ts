@@ -1,8 +1,8 @@
-import { message } from "../../utils/Utils";
-import Client from "../../Client";
-import Command from "../Command";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
-import { CommandInteraction, MessageEmbed } from "discord.js";
+import { message } from "../../utils/Utils.ts";
+import Client from "../../Client.ts";
+import Command from "../Command.ts";
+import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
+import { CommandInteraction, EmbedBuilder, Colors } from "discord.js";
 
 const client: Client = Client.instance;
 
@@ -19,9 +19,9 @@ export default class Ping extends Command {
     public async run(cmd: CommandInteraction): Promise<void> {
         const start = Date.now();
 
-        const embed = new MessageEmbed()
+        const embed = new EmbedBuilder()
             .setTitle("Latencies")
-            .setColor("BLUE")
+            .setColor(Colors.Blue)
             .addFields(
                 { name: "API", value: `${Math.round(client.ws.ping)} ms` },
                 { name: "Bot", value: `${Date.now() - start} ms` },

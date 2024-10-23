@@ -1,74 +1,77 @@
-import {CommandInteraction, GuildMember, MessageEmbed, User} from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils";
-import { SlashCommandBuilder } from "@discordjs/builders";
-import Command from "../Command";
-import * as config from "../../../resources/config.json";
-import Logger from "../../utils/Logger";
-import Client from "../../Client";
+import { CommandInteraction, GuildMember, User, EmbedBuilder, Colors, ChannelType } from "discord.js";
+import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import { SlashCommandBuilder } from "discord.js/builders";
+import Command from "../Command.ts";
+import * as config from "../../../resources/config.json" with { type: "json" };
+import Logger from "../../utils/Logger.ts";
+import Client from "../../Client.ts";
+
+const conf = config.default;
 
 export default class Ban extends Command {
     public readonly usage = `/${message("cmd-ban-name")} <${message("cmd-ban-options-user-name")}> [${message("cmd-ban-options-reason-name")}] [${message("cmd-ban-options-ing-name")}]`;
 
     protected readonly requiredRoles: string[] = [
-        config.discord.roles.mod,
-        config.discord.roles.admin,
-        config.discord.roles.owner
+        conf.discord.roles.mod,
+        conf.discord.roles.admin,
+        conf.discord.roles.owner,
     ];
 
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-ban-name"))
         .setDescription(message("cmd-ban-desc"))
-        .addUserOption(userOption => userOption
-            .setName(message("cmd-ban-options-user-name"))
-            .setDescription(message("cmd-ban-options-user-desc"))
-            .setRequired(true)
+        .addUserOption((userOption) =>
+            userOption
+                .setName(message("cmd-ban-options-user-name"))
+                .setDescription(message("cmd-ban-options-user-desc"))
+                .setRequired(true)
         )
-        .addStringOption(reasonOption => reasonOption
-            .setName(message("cmd-ban-options-reason-name"))
-            .setDescription(message("cmd-ban-options-reason-desc"))
-            .setRequired(false)
+        .addStringOption((reasonOption) =>
+            reasonOption
+                .setName(message("cmd-ban-options-reason-name"))
+                .setDescription(message("cmd-ban-options-reason-desc"))
+                .setRequired(false)
         )
-        .addBooleanOption(ingOption => ingOption
-            .setName(message("cmd-ban-options-ing-name"))
-            .setDescription(message("cmd-ban-options-ing-desc"))
-            .setRequired(false)
-        )
-    ;
+        .addBooleanOption((ingOption: { setName: (arg0: string) => { (): any; new(): any; setDescription: { (arg0: string): { (): any; new(): any; setRequired: { (arg0: boolean): any; new(): any; }; }; new(): any; }; }; }) =>
+            ingOption
+                .setName(message("cmd-ban-options-ing-name"))
+                .setDescription(message("cmd-ban-options-ing-desc"))
+                .setRequired(false)
+        );
 
     public async run(cmd: CommandInteraction): Promise<void> {
         const user = cmd.options.getUser(message("cmd-ban-options-user-name"));
         const reason = cmd.options.getString(message("cmd-ban-options-reason-name")) || "No reason provided";
         const ing = cmd.options.getBoolean(message("cmd-ban-options-ing-name")) || false;
 
-        if (!user) return;
-
-        if (!(cmd.member instanceof GuildMember) || user.id === cmd.member?.id) {
+        // Check if the user is valid and not the command initiator
+        if (!user || !(cmd.member instanceof GuildMember) || user.id === cmd.member.id) {
             await cmd.reply({ content: message("self-sanctions"), ephemeral: true });
             return;
         }
 
-        if (!ing) {
-            await this.handleBanAction(cmd, user, reason);
-        } else {
+        // Handle ban based on whether it's an in-game ban or a Discord ban
+        if (ing) {
             await this.handleRconBan(user, reason);
+        } else {
+            await this.handleBanAction(cmd, user, reason);
         }
     }
 
     private async handleBanAction(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
-        const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus);
+        const horusChannel = await this.fetchHorusChannel();
 
-        if (!horusChannel || horusChannel.type !== "GUILD_TEXT") {
-            Logger.error(`${config.discord.channels.horus} is not a text channel of the Hoku guild`);
-            return;
-        }
+        if (!horusChannel) return;
 
+        // Send ban notifications
         await sendToHorus(this.createBanEmbed(user, reason));
         await user.send({ embeds: [this.createBanEmbed(user, reason)] });
         await cmd.reply({ content: message("ban-message", [user.id ?? "unknown"]), ephemeral: true });
 
+        // Attempt to ban the member from the guild
         try {
-            const member = await cmd.guild?.members.fetch(user.id);
-            await member?.ban({ reason: reason });
+            const member = await cmd.guild.members.fetch(user.id);
+            await member.ban({ reason });
         } catch (error) {
             Logger.error(error);
         }
@@ -83,8 +86,17 @@ export default class Ban extends Command {
         }
     }
 
-    private createBanEmbed(user: User, reason: string): MessageEmbed {
-        return new MessageEmbed()
+    private async fetchHorusChannel() {
+        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(conf.discord.channels.horus);
+        if (!channel || channel.type !== ChannelType.GuildText) {
+            Logger.error(`${conf.discord.channels.horus} is not a text channel of the Hoku guild`);
+            return null;
+        }
+        return channel;
+    }
+
+    private createBanEmbed(user: User, reason: string): EmbedBuilder {
+        return new EmbedBuilder()
             .setTitle(message("ban-message", [user.id ?? "unknown"]))
             .addFields(
                 { name: "Reason", value: reason || "No reason provided" },
@@ -92,7 +104,6 @@ export default class Ban extends Command {
                 { name: "Platform", value: "Discord" }
             )
             .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-            .setColor("BLUE")
-        ;
+            .setColor(Colors.Blue);
     }
 }

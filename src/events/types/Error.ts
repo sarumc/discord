@@ -1,12 +1,13 @@
-import Event, { EventName } from "../Event";
+import Event, { EventName } from "../Event.ts";
 
-import Logger from "../../utils/Logger";
+import Logger from "../../utils/Logger.ts";
 
 export default class Error extends Event {
     public name: EventName = "error";
     public description: string = "";
 
-    public async run(err: any) : Promise<void> {
-        Logger.info(`Client error -> ${err}`);
+    // deno-lint-ignore no-explicit-any
+    public run(err: any) : void {
+        Logger.error(`Client error -> ${err}`);
     }
 }

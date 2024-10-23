@@ -1,37 +1,37 @@
-import {CommandInteraction, GuildMember, MessageEmbed, User} from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils";
-import { SlashCommandBuilder } from "@discordjs/builders";
-import Command from "../Command";
-import * as config from "../../../resources/config.json";
-import Logger from "../../utils/Logger";
+import {CommandInteraction, GuildMember, EmbedBuilder, User, Colors, SlashCommandUserOption, SlashCommandStringOption, SlashCommandBooleanOption, CommandInteractionOptionResolver} from "discord.js";
+import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import { SlashCommandBuilder } from "discord.js/builders";
+import Command from "../Command.ts";
+import * as config from "../../../resources/config.json" with { type: "json" };
+import Logger from "../../utils/Logger.ts";
 import ms from "ms";
 
 export default class Timeout extends Command {
     public readonly usage = `/${message("cmd-timeout-name")} <${message("cmd-timeout-options-user-name")}> [${message("cmd-timeout-options-duration-name")}] [${message("cmd-timeout-options-reason-name")}] [${message("cmd-timeout-options-ing-name")}]`;
-    public readonly requiredRoles: string[] = [config.discord.roles.staff];
+    public readonly requiredRoles: string[] = [config.default.discord.roles.staff];
 
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-timeout-name"))
         .setDescription(message("cmd-timeout-desc"))
-        .addUserOption(userOption =>
+        .addUserOption((userOption: SlashCommandUserOption) =>
             userOption
                 .setName(message("cmd-timeout-options-user-name"))
                 .setDescription(message("cmd-timeout-options-user-desc"))
                 .setRequired(true)
         )
-        .addStringOption(durationOption =>
+        .addStringOption((durationOption: SlashCommandStringOption) =>
             durationOption
                 .setName(message("cmd-timeout-options-duration-name"))
                 .setDescription(message("cmd-timeout-options-duration-desc"))
                 .setRequired(true)
         )
-        .addStringOption(reasonOption =>
+        .addStringOption((reasonOption: SlashCommandStringOption) =>
             reasonOption
                 .setName(message("cmd-timeout-options-reason-name"))
                 .setDescription(message("cmd-timeout-options-reason-desc"))
                 .setRequired(false)
         )
-        .addBooleanOption(ingOption =>
+        .addBooleanOption((ingOption: SlashCommandBooleanOption) =>
             ingOption
                 .setName(message("cmd-timeout-options-ing-name"))
                 .setDescription(message("cmd-timeout-options-ing-desc"))
@@ -39,10 +39,10 @@ export default class Timeout extends Command {
         );
 
     public async run(cmd: CommandInteraction): Promise<void> {
-        const user = cmd.options.getUser(message("cmd-timeout-options-user-name"));
-        const duration = cmd.options.getString(message("cmd-timeout-options-duration-name")) ?? "10m";
-        const reason = cmd.options.getString(message("cmd-timeout-options-reason-name")) ?? "No reason provided";
-        const ing = cmd.options.getBoolean(message("cmd-timeout-options-ing-name")) ?? false;
+        const user: User | null = (cmd.options as CommandInteractionOptionResolver).getUser(message("cmd-timeout-options-user-name"));
+        const duration: string | null = (cmd.options as CommandInteractionOptionResolver).getString(message("cmd-timeout-options-duration-name")) ?? "10m";
+        const reason: string | null = (cmd.options as CommandInteractionOptionResolver).getString(message("cmd-timeout-options-reason-name")) ?? "No reason provided";
+        const ing: boolean | null = (cmd.options as CommandInteractionOptionResolver).getBoolean(message("cmd-timeout-options-ing-name")) ?? false;
 
         if (!user) return;
 
@@ -69,7 +69,7 @@ export default class Timeout extends Command {
     }
 
     private async sendTimeoutMessageToHorus(user: User, duration: string, reason: string): Promise<void> {
-        await sendToHorus(new MessageEmbed()
+        await sendToHorus(new EmbedBuilder()
             .setTitle(message("timeout-message", [user.username ?? "unknown"]))
             .addFields(
                 { name: "Reason", value: reason },
@@ -77,7 +77,7 @@ export default class Timeout extends Command {
                 { name: "Platform", value: "Discord" }
             )
             .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-            .setColor("BLUE")
+            .setColor(Colors.Blue)
         );
     }
 
@@ -85,7 +85,7 @@ export default class Timeout extends Command {
         if (!(!(cmd.member instanceof GuildMember) || cmd.member.partial)) {
             await user.send({
                 embeds: [
-                    new MessageEmbed()
+                    new EmbedBuilder()
                         .setTitle(message("player-timeout-message", [user.username ?? "unknown"]))
                         .addFields(
                             {name: "Reason", value: reason},
@@ -94,7 +94,7 @@ export default class Timeout extends Command {
                             {name: "Platform", value: "Discord"}
                         )
                         .setFooter({text: `ID : ${user.id} ・ ${getFormattedDate()}`})
-                        .setColor("BLUE")
+                        .setColor(Colors.Blue)
                 ],
             });
         }
@@ -102,7 +102,7 @@ export default class Timeout extends Command {
 
     private async handleRCONTimeout(user: User, duration: string, reason: string): Promise<void> {
         try {
-            const minecraftUsername = await getMinecraftUsername(user);
+            const minecraftUsername = getMinecraftUsername(user);
             await sendRCONCommand(`/mute ${minecraftUsername} ${duration} ${reason}`);
         } catch (error) {
             Logger.error(error);

@@ -1,4 +1,4 @@
-import Client from "./src/Client";
-import { token } from "./resources/config.json"
+import Client from "./src/Client.ts";
+import * as config from "./resources/config.json" with { type: "json" };
 
-new Client(token);
+new Client(config.default.token);

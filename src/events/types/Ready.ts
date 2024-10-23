@@ -19,7 +19,7 @@ export default class Ready extends Event {
 
     public async run() : Promise<void> {
         await client.cmdMgr.register();
-        await this.firstStatus();
+        this.firstStatus();
 
         // TODO : status of the sever updating every 10min, in the channel status
 
@@ -27,7 +27,7 @@ export default class Ready extends Event {
         await sendToHorus("I'M BACK BABY, READY TO WORK !");
     }
 
-    private async firstStatus() {
+    private firstStatus() {
         client.user?.setPresence({
             status: "idle",
             activities: [
@@ -41,7 +41,7 @@ export default class Ready extends Event {
         setTimeout(() => { this.secondStatus(); }, 1000 * conf.status_time);
     }
 
-    private async secondStatus() {
+    private secondStatus() {
         // I don't use the fetchBedrockServer from Utils class here, due to fetching problems
         // need to fix on refactoring branch
         mcUtil.statusBedrock(conf.ip, conf.port, { enableSRV: true, timeout: 1000 * 5 }).then((res) => {

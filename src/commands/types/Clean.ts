@@ -1,47 +1,49 @@
-import { CommandInteraction, GuildMember, TextChannel } from "discord.js";
-import { message } from "../../utils/Utils";
-import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "@discordjs/builders";
+import { ChannelType, CommandInteractionOptionResolver, CommandInteraction, GuildMember, User, TextChannel, SlashCommandNumberOption, SlashCommandUserOption } from "discord.js";
+import { message } from "../../utils/Utils.ts";
+import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "discord.js/builders";
 
-import Command from "../Command";
-import Logger from "../../utils/Logger";
-import StringBuilder from "../../utils/StringBuilder";
+import Command from "../Command.ts";
+import Logger from "../../utils/Logger.ts";
+import StringBuilder from "../../utils/StringBuilder.ts";
 
-import * as config from "../../../resources/config.json";
+import * as config from "../../../resources/config.json" with { type: "json" };
 
 export default class Clean extends Command {
     public readonly usage = `/${message("cmd-clean-name")} [${message("cmd-clean-options-user-name")}] [${message("cmd-clean-options-count-name")}]`;
 
     protected readonly requiredRoles: string[] = [
-        config.discord.roles.mod,
-        config.discord.roles.admin,
-        config.discord.roles.owner
+        config.default.discord.roles.mod,
+        config.default.discord.roles.admin,
+        config.default.discord.roles.owner
     ];
 
     public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
         .setName(message("cmd-clean-name"))
         .setDescription(message("cmd-clean-desc"))
-        .addUserOption(userOption => userOption
-            .setName(message("cmd-clean-options-user-name"))
-            .setDescription(message("cmd-clean-options-user-desc"))
-            .setRequired(false)
+        .addUserOption((userOption: SlashCommandUserOption) =>
+            userOption
+                .setName(message("cmd-clean-options-user-name"))
+                .setDescription(message("cmd-clean-options-user-desc"))
+                .setRequired(false)
         )
-        .addNumberOption(numberOption => numberOption
-            .setName(message("cmd-clean-options-count-name"))
-            .setDescription(message("cmd-clean-options-count-desc"))
-            .setMinValue(1)
-            .setMaxValue(100)
-            .setRequired(false)
+        .addNumberOption((numberOption: SlashCommandNumberOption) =>
+            numberOption
+                .setName(message("cmd-clean-options-count-name"))
+                .setDescription(message("cmd-clean-options-count-desc"))
+                .setMinValue(1)
+                .setMaxValue(100)
+                .setRequired(false)
         )
     ;
 
     public async run(cmd: CommandInteraction): Promise<void> {
         if (!(cmd.member instanceof GuildMember)) return; // is it really necessary to check this since we handle it in Command.ts ?
 
-        const user = cmd.options.getUser(message("cmd-clean-options-user-name"));
-        const number = cmd.options.getNumber(message("cmd-clean-options-count-name")) ?? 10;
+        const user: User | null = (cmd.options as CommandInteractionOptionResolver).getUser(message("cmd-clean-options-user-name"));
+        const number: number | null = (cmd.options as CommandInteractionOptionResolver).getNumber(message("cmd-clean-options-count-name")) ?? 10;
         const channel = cmd.channel as TextChannel;
 
-        if (channel.type !== "GUILD_TEXT") {
+        if (channel.type !== ChannelType.GuildText) {
             await cmd.reply({ content: message("need-text-channel"), ephemeral: true });
             return;
         }

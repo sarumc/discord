@@ -7,7 +7,7 @@ export default class Warn extends Event {
     public description: string = "";
 
     // deno-lint-ignore no-explicit-any
-    public async run(warn: any) : Promise<void> {
-        Logger.info(`Client warning -> ${warn}`);
+    public run(warn: any) : void {
+        Logger.warn(`Client warning -> ${warn}`);
     }
 }

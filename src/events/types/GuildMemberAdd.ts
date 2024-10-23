@@ -1,11 +1,12 @@
-import {GuildMember} from "discord.js";
-import { message } from "../../utils/Utils";
-import Event, { EventName } from "../Event";
+import {GuildMember, ChannelType} from "discord.js";
+import { message } from "../../utils/Utils.ts";
+import Event, { EventName } from "../Event.ts";
 
-import Client from "../../Client";
-import Logger from "../../utils/Logger";
+import Client from "../../Client.ts";
+import Logger from "../../utils/Logger.ts";
 
-import * as config from "../../../resources/config.json";
+import * as config from "../../../resources/config.json" with { type: "json" };
+const conf = config.default;
 
 export default class GuildMemberAdd extends Event {
     public name: EventName = "guildMemberAdd";
@@ -14,11 +15,11 @@ export default class GuildMemberAdd extends Event {
     public async run(member: GuildMember) : Promise<void> {
         if (member.user.bot) return;
 
-        if(member.guild.id !== config.discord.community_guild) return;
+        if(member.guild.id !== conf.discord.community_guild) return;
         
-        const id = config.discord.channels.cm_general;
+        const id = conf.discord.channels.cm_general;
         const general = await (await Client.instance.getCommunityGuild()).channels.fetch(id);
-        if(general?.type !== "GUILD_TEXT") return;
+        if(general?.type !== ChannelType.GuildText) return;
         
         if(!general) {
             Logger.error(`${id} is not a text channel of the Hoku guild`);

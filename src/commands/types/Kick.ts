@@ -1,41 +1,44 @@
-import {CommandInteraction, GuildMember, MessageEmbed, User} from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
+import {SlashCommandUserOption, SlashCommandBooleanOption, SlashCommandStringOption, CommandInteraction, GuildMember, EmbedBuilder, User, Colors, CommandInteractionOptionResolver } from "discord.js";
+import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
 
-import Command from "../Command";
-import * as config from "../../../resources/config.json";
-import Logger from "../../utils/Logger";
-import Client from "../../Client";
+import Command from "../Command.ts";
+import * as config from "../../../resources/config.json" with { type: "json" };
+import Logger from "../../utils/Logger.ts";
+import Client from "../../Client.ts";
 
 export default class Kick extends Command {
     public readonly usage = `/${message("cmd-kick-name")} <${message("cmd-kick-options-user-name")}> [${message("cmd-kick-options-reason-name")}] [${message("cmd-kick-options-ing-name")}]`;
 
-    protected readonly requiredRoles: string[] = [config.discord.roles.staff];
+    protected readonly requiredRoles: string[] = [config.default.discord.roles.staff];
 
     public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
         .setName(message("cmd-kick-name"))
         .setDescription(message("cmd-kick-desc"))
-        .addUserOption(userOption => userOption
+        .addUserOption((userOption: SlashCommandUserOption) =>
+            userOption
             .setName(message("cmd-kick-options-user-name"))
             .setDescription(message("cmd-kick-options-user-desc"))
             .setRequired(true)
         )
-        .addStringOption(reasonOption => reasonOption
-            .setName(message("cmd-kick-options-reason-name"))
-            .setDescription(message("cmd-kick-options-reason-desc"))
-            .setRequired(false)
+        .addStringOption((reasonOption: SlashCommandStringOption) =>
+            reasonOption
+                .setName(message("cmd-kick-options-reason-name"))
+                .setDescription(message("cmd-kick-options-reason-desc"))
+                .setRequired(false)
         )
-        .addBooleanOption(ingOption => ingOption
-            .setName(message("cmd-kick-options-ing-name"))
-            .setDescription(message("cmd-kick-options-ing-desc"))
-            .setRequired(false)
+        .addBooleanOption((ingOption: SlashCommandBooleanOption) =>
+            ingOption
+                .setName(message("cmd-kick-options-ing-name"))
+                .setDescription(message("cmd-kick-options-ing-desc"))
+                .setRequired(false)
         )
     ;
 
     public async run(cmd: CommandInteraction): Promise<void> {
-        const user = cmd.options.getUser(message("cmd-kick-options-user-name"));
-        const reason = cmd.options.getString(message("cmd-kick-options-reason-name")) ?? "No reason provided";
-        const ing = cmd.options.getBoolean(message("cmd-kick-options-ing-name")) ?? false;
+        const user: User | null = (cmd.options as CommandInteractionOptionResolver).getUser(message("cmd-kick-options-user-name"));
+        const reason: string | null = (cmd.options as CommandInteractionOptionResolver).getString(message("cmd-kick-options-reason-name")) ?? "No reason provided";
+        const ing: boolean | null = (cmd.options as CommandInteractionOptionResolver).getBoolean(message("cmd-kick-options-ing-name")) ?? false;
 
         if(!user) return;
 
@@ -52,7 +55,7 @@ export default class Kick extends Command {
     }
 
     private async handleKickAction(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
-        const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus);
+        const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.default.discord.channels.horus);
         if (!this.validateHorusChannel(horusChannel)) return;
 
         await this.sendKickMessageToHorus(cmd, user, reason);
@@ -69,7 +72,7 @@ export default class Kick extends Command {
 
     private validateHorusChannel(horusChannel: any): boolean {
         if (!horusChannel || horusChannel.type !== "GUILD_TEXT") {
-            Logger.error(`${config.discord.channels.horus} is not a text channel of the Hoku guild`);
+            Logger.error(`${config.default.discord.channels.horus} is not a text channel of the Hoku guild`);
             return false;
         }
         return true;
@@ -77,7 +80,7 @@ export default class Kick extends Command {
 
     private async sendKickMessageToHorus(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
         if (cmd.member instanceof GuildMember && !cmd.member.partial) {
-            await sendToHorus(new MessageEmbed()
+            await sendToHorus(new EmbedBuilder()
                 .setTitle(message("kick-message", [user.username ?? "unknown"]))
                 .addFields(
                     {name: "Reason", value: reason},
@@ -85,7 +88,7 @@ export default class Kick extends Command {
                     {name: "Platform", value: "Discord"}
                 )
                 .setFooter({text: `ID: ${user.id} ・ ${getFormattedDate()}`})
-                .setColor("BLUE")
+                .setColor(Colors.Blue)
             );
         }
     }
@@ -94,7 +97,7 @@ export default class Kick extends Command {
         if (cmd.member instanceof GuildMember && !cmd.member.partial) {
             await user.send({
                 embeds: [
-                    new MessageEmbed()
+                    new EmbedBuilder()
                         .setTitle(message("player-kick-message"))
                         .addFields(
                             {name: "Reason", value: reason},
@@ -102,7 +105,7 @@ export default class Kick extends Command {
                             {name: "Platform", value: "Discord"}
                         )
                         .setFooter({text: `ID: ${user.id} ・ ${getFormattedDate()}`})
-                        .setColor("BLUE")
+                        .setColor(Colors.Blue)
                 ]
             });
         }
@@ -110,7 +113,7 @@ export default class Kick extends Command {
 
     private async handleRconKick(user: User, reason: string): Promise<void> {
         try {
-            const minecraftUsername = await getMinecraftUsername(user);
+            const minecraftUsername = getMinecraftUsername(user);
             await sendRCONCommand(`/kick ${minecraftUsername} ${reason}`);
         } catch (error) {
             Logger.error(error);

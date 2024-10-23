@@ -1,14 +1,15 @@
-import { message, sendToHorus } from "../../utils/Utils";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "@discordjs/builders";
+import { message, sendToHorus } from "../../utils/Utils.ts";
+import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
 import { CommandInteraction } from "discord.js";
-import Command from "../Command";
-import Logger from "../../utils/Logger";
-import * as config from "../../../resources/config.json";
+import Command from "../Command.ts";
+import Logger from "../../utils/Logger.ts";
+import * as config from "../../../resources/config.json" with { type: "json" };
+import process from "node:process";
 
 export default class Reboot extends Command {
     public readonly usage = `/${message("cmd-reboot-name")}`;
 
-    protected readonly requiredRoles: string[] = [config.discord.roles.owner];
+    protected readonly requiredRoles: string[] = [config.default.discord.roles.owner];
 
     public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
         .setName(message("cmd-reboot-name"))
