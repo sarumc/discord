@@ -58,10 +58,10 @@ export default class StringBuilder {
         this.parts.reverse();
     }
 
-    format(...args: any[]): void {
+    format(...args: string[]): void {
         for (let i = 0; i < args.length; i++) {
             const placeholder = `{${i}}`;
-            this.replace(placeholder, args[i].toString());
+            this.replace(placeholder, args[i]);
         }
     }
 

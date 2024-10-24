@@ -33,7 +33,7 @@ export default class ServerStatus extends Command {
         }
     }
 
-    private async sendServerStatus(cmd: CommandInteraction, serverInfo: any): Promise<void> {
+    private async sendServerStatus(cmd: CommandInteraction, serverInfo: { online: boolean; players: { online: number; max: number }; version: string }): Promise<void> {
         await cmd.reply({ embeds: [
             new EmbedBuilder()
                 .setTitle("Server status")

@@ -12,7 +12,7 @@ export default abstract class Command {
     }
 
     get className(): string {
-        return (<any>this).constructor.name;
+        return (this.constructor as typeof Command).name;
     }
 
     get description(): string {
