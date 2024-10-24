@@ -5,6 +5,5 @@ WORKDIR /usr/src/app
 
 # Copy all files:
 COPY ..  .
-RUN npm install
 
-CMD ["npm", "start"]
+CMD ["deno", "task", "run"]
