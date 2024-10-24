@@ -18,13 +18,17 @@ To "build" this locally, you need to have NPM installed on your machine. Refer t
 
 Here's how you can download it on Ubuntu/Debian : 
 ```bash
-apt install npm
+curl -fsSL https://deno.land/install.sh | sh
 ```
 
-Then, install dependencies and run the project:
+Then, run the project:
 ```bash
-npm install
-npm start
+deno task run
+```
+
+You can also run it in a "dev" environment:
+```bash
+deno task dev
 ```
 
 ## Docker
