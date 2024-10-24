@@ -13,18 +13,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - name: Set up Deno
+        uses: denoland/setup-deno@v1
         with:
-          node-version: '18.x'
-          cache: 'npm'
+          deno-version: '1.x'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Cache Deno dependencies
+        run: deno cache src/**/*.ts
 
       - name: Check TypeScript compilation
-        run: npx tsc --noEmit
+        run: deno check src/**/*.ts
 
       - name: Linter
-        run: |
-          npm run lint
+        run: deno lint
