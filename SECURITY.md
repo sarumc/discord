@@ -1,5 +1,4 @@
 # Security Policy
-
 ## Reporting a Vulnerability
 
 **DO NOT report vulnerabilities on the GitHub issue tracker.**
