@@ -5,7 +5,7 @@ This bot is designed in typescript to meet the growing demand for updates to the
 
 ## Why Typescript and not Golang ?
 As I said, TypeScript is a better choice than JavaScript, but everything can make us think that Golang is a better choice over Typescript.
-Our choice is simple, 80% of the codebase was developped initially developed on typescript and for maintenance reasons, since only 2 people in the team knows how to dev in Go, it was better to use TypeScript.
+Our choice is simple, 80% of the codebase was developed initially developed on typescript and for maintenance reasons, since only 2 people in the team knows how to dev in Go, it was better to use TypeScript.
 
 > [!NOTE]
 > "Go is faster"... we don't need to be fast there.
