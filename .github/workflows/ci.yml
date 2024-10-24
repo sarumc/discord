@@ -16,7 +16,7 @@ jobs:
       - name: Set up Deno
         uses: denoland/setup-deno@v1
         with:
-          deno-version: '1.x'
+          deno-version: 'v2.0.2'  # Adjust to match the version used to create the lockfile
 
       - name: Cache Deno dependencies
         run: deno cache src/**/*.ts
