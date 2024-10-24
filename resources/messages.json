@@ -3,7 +3,6 @@
     "not-in-commands": "Please respect the channels and use commands in the channel <#{channelId}> !",
     "need-text-channel": "You need to use this command on a text channel",
 
-    "reboot": "I got reboot by <@{userId}>...",
     "server-offline": "Server is offline, i can't fetch usefull informations about it",
 
     "self-sanctions": "You can't apply any sanctions (ban, kick, timeout...) to yourself",
@@ -13,7 +12,7 @@
     "tickets-already-setup": "Tickets panel is already setup !",
 
     "welcome-image": "",
-    
+
     "bulk-delete": "<@{cmd.user.id}> bulk deleted {number} messages in <#{channel.id}>",
     "cant-bulk-channel": "You don't have the permissions to bulk delete a channel",
     "error-bulk-delete": "An error occured while bulk deleting in a channel : {String(ex)}",
@@ -27,31 +26,11 @@
     "timeout-message": "{username} has been timeout from the server",
     "player-timeout-message": "You have been timeout from the server",
 
-    "cmd-russiancaster-name": "russian-caster",
-    "cmd-russiancaster-desc": "Choose a random value from a list of elements",
-    "cmd-russiancaster-modal-title": "Russian caster",
-    "cmd-russiancaster-modal-input-title-label": "Title",
-    "cmd-russiancaster-modal-input-title-placeholder": "Optional",
-    "cmd-russiancaster-modal-input-choices-label": "Differents elements",
-    "cmd-russiancaster-modal-input-choices-placeholder": "Elements need to be separed by a return to line",
-
-    "cmd-rcon-name": "rcon",
-    "cmd-rcon-desc": "Use minecraft command via discord trough RCON protocol",
-    "cmd-rcon-options-cmd-name": "cmd",
-    "cmd-rcon-options-cmd-desc": "The minecraft command to execute",
-
     "cmd-serverstatus-name": "server-status",
     "cmd-serverstatus-desc": "Get the status and some informations of the server",
 
     "cmd-ip-name": "ip",
     "cmd-ip-desc": "Get a link that setup Hoku in your servers list and open Minecraft for you !",
-
-    "cmd-annoucement-name": "annoucement",
-    "cmd-annoucement-desc": "Create an annoucement",
-
-    "cmd-reboot-name": "reboot",
-    "cmd-reboot-desc": "Reboot the bot",
-    "reboot-failed": "The reboot process failed. Please try again later or contact the support.",
 
     "cmd-reload-name": "reload",
     "cmd-reload-desc": "Reload all commands",
@@ -98,18 +77,5 @@
     "cmd-timeout-options-reason-name": "reason",
     "cmd-timeout-options-reason-desc": "The reason of the timeout",
     "cmd-timeout-options-ing-name": "ing",
-    "cmd-timeout-options-ing-desc": "Choose to apply this sanction in game by settings this parameter to true",
-
-    "event-guildmemberadd-welcome": "Welcome among us <@{userId}> !",
-    "event-guildmemberadd-message": [
-        "Hoku is a network of Minecraft Bedrock Edition servers created from scratch by a group of friends with a common passion, monkeys.",
-        "",
-        "Our community is mainly French, English and Spanish but you are all accepted and we are actively working to facilitate the integration of the different Minecraftian communities."
-    ],
-
-    "event-interactioncreate-caster-embed": [
-        "Among:\n {choices}",
-        "",
-        "The caster has choose `{choice}`"
-    ]
+    "cmd-timeout-options-ing-desc": "Choose to apply this sanction in game by settings this parameter to true"
 }

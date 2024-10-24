@@ -47,13 +47,5 @@ export default class GuildMemberAdd extends Event {
             "You can see these procedures more in details at https://playhoku.fr/discord\n" +
             "Thank you and welcome to our Discord community !"
         );
-
-        /*await general.send(message("event-guildmemberadd-welcome", [member.user.id ?? ""]))
-        await general.send({ embeds: [
-            new MessageEmbed()
-                .setDescription(message("event-guildmemberadd-message"))
-                .setColor("BLUE")
-            ],
-        })*/
     }
 }
