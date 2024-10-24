@@ -1,5 +1,4 @@
-import { CommandInteraction, GuildMember } from "discord.js";
-import {SlashCommandOptionsOnlyBuilder, SlashCommandSubcommandsOnlyBuilder} from "discord.js/builders";
+import { CommandInteraction, GuildMember, SlashCommandOptionsOnlyBuilder, SlashCommandSubcommandsOnlyBuilder } from "discord.js";
 import { message } from "../utils/Utils.ts";
 import * as config from "../../resources/config.json" with { type: "json" };
 
