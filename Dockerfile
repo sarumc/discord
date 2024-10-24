@@ -1,9 +1,7 @@
-FROM node:19
+FROM denoland/deno:alpine
 
-# Set workdir:
 WORKDIR /usr/src/app
 
-# Copy all files:
-COPY ..  .
+COPY . .
 
 CMD ["deno", "task", "run"]
