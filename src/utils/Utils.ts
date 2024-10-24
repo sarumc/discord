@@ -67,6 +67,7 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
     else await horus.send({ content: msg })
 }
 
+// deno-lint-ignore no-unused-vars
 export async function sendRCONCommand(command: string, ...parameters: string[]): Promise<void> {
     /*const client = new Rcon({
         hostname: conf.ip,

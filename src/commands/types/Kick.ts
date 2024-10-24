@@ -1,6 +1,17 @@
-import {SlashCommandUserOption, SlashCommandBooleanOption, SlashCommandStringOption, CommandInteraction, GuildMember, EmbedBuilder, User, Colors, CommandInteractionOptionResolver } from "discord.js";
+import {
+    SlashCommandBuilder,
+    SlashCommandOptionsOnlyBuilder,
+    SlashCommandUserOption,
+    SlashCommandBooleanOption,
+    SlashCommandStringOption,
+    CommandInteraction,
+    GuildMember,
+    EmbedBuilder,
+    User,
+    Colors,
+    CommandInteractionOptionResolver
+} from "discord.js";
 import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
 
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };

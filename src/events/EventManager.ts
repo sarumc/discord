@@ -3,6 +3,10 @@ import Client from "../Client.ts";
 import Event from "./Event.ts";
 import Logger from "../utils/Logger.ts";
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 export default class EventManager {
     constructor() {
         // Todo : Refactor

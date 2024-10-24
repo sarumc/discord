@@ -1,6 +1,11 @@
-import { CommandInteraction, EmbedBuilder, Colors } from "discord.js";
+import {
+    CommandInteraction,
+    EmbedBuilder,
+    Colors,
+    SlashCommandBuilder,
+    SlashCommandOptionsOnlyBuilder
+} from "discord.js";
 import { message } from "../../utils/Utils.ts";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
 
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };

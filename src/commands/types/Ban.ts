@@ -1,6 +1,17 @@
-import { CommandInteraction, GuildMember, User, EmbedBuilder, Colors, ChannelType } from "discord.js";
+import {
+    CommandInteraction,
+    GuildMember,
+    User,
+    EmbedBuilder,
+    Colors,
+    ChannelType,
+    SlashCommandUserOption,
+    SlashCommandStringOption,
+    SlashCommandBooleanOption,
+    CommandInteractionOptionResolver,
+    SlashCommandBuilder
+} from "discord.js";
 import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
-import { SlashCommandBuilder } from "discord.js/builders";
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };
 import Logger from "../../utils/Logger.ts";
@@ -20,19 +31,19 @@ export default class Ban extends Command {
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-ban-name"))
         .setDescription(message("cmd-ban-desc"))
-        .addUserOption((userOption) =>
+        .addUserOption((userOption:SlashCommandUserOption ) =>
             userOption
                 .setName(message("cmd-ban-options-user-name"))
                 .setDescription(message("cmd-ban-options-user-desc"))
                 .setRequired(true)
         )
-        .addStringOption((reasonOption) =>
+        .addStringOption((reasonOption: SlashCommandStringOption) =>
             reasonOption
                 .setName(message("cmd-ban-options-reason-name"))
                 .setDescription(message("cmd-ban-options-reason-desc"))
                 .setRequired(false)
         )
-        .addBooleanOption((ingOption: { setName: (arg0: string) => { (): any; new(): any; setDescription: { (arg0: string): { (): any; new(): any; setRequired: { (arg0: boolean): any; new(): any; }; }; new(): any; }; }; }) =>
+        .addBooleanOption((ingOption: SlashCommandBooleanOption ) =>
             ingOption
                 .setName(message("cmd-ban-options-ing-name"))
                 .setDescription(message("cmd-ban-options-ing-desc"))
@@ -40,9 +51,9 @@ export default class Ban extends Command {
         );
 
     public async run(cmd: CommandInteraction): Promise<void> {
-        const user = cmd.options.getUser(message("cmd-ban-options-user-name"));
-        const reason = cmd.options.getString(message("cmd-ban-options-reason-name")) || "No reason provided";
-        const ing = cmd.options.getBoolean(message("cmd-ban-options-ing-name")) || false;
+        const user: User | null = (cmd.options as CommandInteractionOptionResolver).getUser(message("cmd-ban-options-user-name"));
+        const reason: string | null = (cmd.options as CommandInteractionOptionResolver).getString(message("cmd-ban-options-reason-name")) || "No reason provided";
+        const ing: boolean | null = (cmd.options as CommandInteractionOptionResolver).getBoolean(message("cmd-ban-options-ing-name")) || false;
 
         // Check if the user is valid and not the command initiator
         if (!user || !(cmd.member instanceof GuildMember) || user.id === cmd.member.id) {
@@ -70,8 +81,8 @@ export default class Ban extends Command {
 
         // Attempt to ban the member from the guild
         try {
-            const member = await cmd.guild.members.fetch(user.id);
-            await member.ban({ reason });
+            const member = await cmd.guild?.members.fetch(user.id);
+            if(member instanceof GuildMember) await member.ban({ reason: reason });
         } catch (error) {
             Logger.error(error);
         }
@@ -79,7 +90,7 @@ export default class Ban extends Command {
 
     private async handleRconBan(user: User, reason: string): Promise<void> {
         try {
-            const minecraftUsername = await getMinecraftUsername(user);
+            const minecraftUsername = getMinecraftUsername(user);
             await sendRCONCommand(`/ban ${minecraftUsername} ${reason}`);
         } catch (error) {
             Logger.error(error);

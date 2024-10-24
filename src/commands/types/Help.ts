@@ -1,9 +1,16 @@
 import { message } from "../../utils/Utils.ts";
-import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "discord.js/builders";
 
 import Command from "../Command.ts";
 import Client from "../../Client.ts";
-import { CommandInteraction, EmbedBuilder, Colors, CommandInteractionOptionResolver, SlashCommandStringOption } from "discord.js";
+import {
+    SlashCommandBuilder,
+    SlashCommandOptionsOnlyBuilder,
+    CommandInteraction,
+    EmbedBuilder,
+    Colors,
+    CommandInteractionOptionResolver,
+    SlashCommandStringOption
+} from "discord.js";
 
 export default class Help extends Command {
     public readonly usage = `/${message("cmd-help-name")} [${message("cmd-help-options-cmd-name")}]`;

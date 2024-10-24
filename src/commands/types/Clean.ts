@@ -1,6 +1,16 @@
-import { ChannelType, CommandInteractionOptionResolver, CommandInteraction, GuildMember, User, TextChannel, SlashCommandNumberOption, SlashCommandUserOption } from "discord.js";
+import {
+    SlashCommandBuilder,
+    SlashCommandOptionsOnlyBuilder,
+    ChannelType,
+    CommandInteractionOptionResolver,
+    CommandInteraction,
+    GuildMember,
+    User,
+    TextChannel,
+    SlashCommandNumberOption,
+    SlashCommandUserOption
+} from "discord.js";
 import { message } from "../../utils/Utils.ts";
-import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "discord.js/builders";
 
 import Command from "../Command.ts";
 import Logger from "../../utils/Logger.ts";

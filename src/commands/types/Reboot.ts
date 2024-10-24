@@ -1,6 +1,5 @@
 import { message, sendToHorus } from "../../utils/Utils.ts";
-import {SlashCommandBuilder, SlashCommandOptionsOnlyBuilder} from "discord.js/builders";
-import { CommandInteraction } from "discord.js";
+import { CommandInteraction, SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "discord.js";
 import Command from "../Command.ts";
 import Logger from "../../utils/Logger.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };

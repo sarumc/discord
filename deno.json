@@ -1,4 +1,9 @@
 {
+  "tasks": {
+    "run": "deno run --allow-read --allow-env --allow-net --allow-sys ./index.ts",
+    "dev": "deno run --allow-read --allow-env --allow-net --watch ./index.ts"
+  },
+
   "imports": {
     "chalk": "npm:chalk@^5.3.0",
     "discord.js": "npm:discord.js@^14.16.3",
