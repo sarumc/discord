@@ -1,7 +1,7 @@
 {
   "tasks": {
     "run": "deno run --allow-read --allow-env --allow-net --allow-sys ./index.ts",
-    "dev": "deno run --allow-read --allow-env --allow-net --watch ./index.ts"
+    "dev": "deno run --allow-read --allow-env --allow-net --allow-sys --watch ./index.ts"
   },
 
   "imports": {
