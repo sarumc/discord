@@ -70,8 +70,8 @@ Deno.test("Client should return both community and staff guilds", async () => {
 	const mockStaffGuild = { id: config.default.discord.staff_guild } as Guild;
 
 	try {
-		client.getCommunityGuild = async () => mockCommunityGuild;
-		client.getStaffGuild = async () => mockStaffGuild;
+		client.getCommunityGuild = () => Promise.resolve(mockCommunityGuild);
+		client.getStaffGuild = () => Promise.resolve(mockStaffGuild);
 
 		const guilds = await Promise.all([client.getCommunityGuild(), client.getStaffGuild()]);
 		assertEquals(guilds, [mockCommunityGuild, mockStaffGuild]);
