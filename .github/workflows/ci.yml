@@ -26,3 +26,6 @@ jobs:
 
       - name: Linter
         run: deno lint
+
+      # - name: Tests
+      #  run: deno task test
