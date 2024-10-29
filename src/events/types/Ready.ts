@@ -5,7 +5,6 @@ import Client from "../../Client.ts";
 import Logger from "../../utils/Logger.ts";
 
 import * as config from "../../../resources/config.json" with { type: "json" }
-import * as mcUtil from "minecraft-server-util";
 import { sendToHorus } from "../../utils/Utils.ts";
 
 const client: Client = Client.instance;
