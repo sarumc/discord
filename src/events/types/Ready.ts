@@ -5,7 +5,6 @@ import Client from "../../Client.ts";
 import Logger from "../../utils/Logger.ts";
 
 import * as config from "../../../resources/config.json" with { type: "json" }
-import * as mcUtil from "minecraft-server-util";
 import { sendToHorus } from "../../utils/Utils.ts";
 
 const client: Client = Client.instance;
@@ -33,31 +32,11 @@ export default class Ready extends Event {
             activities: [
                 {
                     name: `${conf.ip} | ${conf.port}`,
-                    type: ActivityType.Competing,
+                    type: ActivityType.Watching,
                 }
             ]
         });
 
-        setTimeout(() => { this.secondStatus(); }, 1000 * conf.status_time);
-    }
-
-    private secondStatus() {
-        // I don't use the fetchBedrockServer from Utils class here, due to fetching problems
-        // need to fix on refactoring branch
-        mcUtil.statusBedrock(conf.ip, conf.port, { enableSRV: true, timeout: 1000 * 5 }).then((res) => {
-            client.user?.setPresence({
-                status: "idle",
-                activities: [
-                    {
-                        name: `${res.players.online > 0 ? res.players.online : "??"}/${res.players.max} players`,
-                        type: ActivityType.Watching,
-                    }
-                ] 
-            })
-        }).catch((err) => {
-            Logger.warn(err);
-        });
-
-        setTimeout(() => { this.firstStatus(); }, 1000 * conf.status_time);
+        setTimeout(() => {}, 1000 * conf.status_time);
     }
 }
