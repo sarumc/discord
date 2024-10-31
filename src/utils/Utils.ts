@@ -5,7 +5,7 @@ import * as config from "../../resources/config.json" with { type: "json" };
 import {GuildMember, EmbedBuilder, User, ChannelType} from "discord.js";
 import Client from "../Client.ts";
 
-// import { Rcon } from "https://deno.land/x/rcon_client@v2.1.0/mod.ts";
+import Rcon from "https://jsr.io/@c43721/rcon/0.0.3/src/rcon.ts";
 
 const conf = config.default;
 
@@ -67,21 +67,23 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
     else await horus.send({ content: msg })
 }
 
-// deno-lint-ignore no-unused-vars
-export async function sendRCONCommand(command: string, ...parameters: string[]): Promise<void> {
-    /*const client = new Rcon({
-        hostname: conf.ip,
-        port: conf.rcon.port,
-        password: conf.rcon.password
-    });
+export async function sendRCONCommand(command: string): Promise<void> {
+	using client = new Rcon({
+		host: conf.ip,
+		port: conf.rcon.port,
+	});
 
-    try {
-        await client.connect();
-        const message = await client.send(command + " " + parameters.join(" "));
-        Logger.debug(message);
-    } catch (error) {
-        Logger.error(error);
-    } finally {
-        client.close();
-    }*/
+	try {
+		const didAuthenticate = await client.authenticate(conf.rcon.password);
+		Logger.debug(didAuthenticate ? "Authenticate to the server" : "Could not authenticate");
+
+		const result = await client.execute(command);
+		Logger.debug(result);
+
+	} catch (error) {
+		Logger.error(error);
+
+	} finally {
+		client.disconnect();
+	}
 }
