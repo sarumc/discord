@@ -22,9 +22,9 @@ export default class Clean extends Command {
     public readonly usage = `/${message("cmd-clean-name")} [${message("cmd-clean-options-user-name")}] [${message("cmd-clean-options-count-name")}]`;
 
     protected readonly requiredRoles: string[] = [
-        config.default.discord.roles.mod,
-        config.default.discord.roles.admin,
-        config.default.discord.roles.owner
+        config.discord.roles.mod,
+        config.discord.roles.admin,
+        config.discord.roles.owner
     ];
 
     public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()

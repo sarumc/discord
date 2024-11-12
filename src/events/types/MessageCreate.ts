@@ -5,7 +5,6 @@ import Client from "../../Client.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };
 
 const client: Client = Client.instance;
-const conf = config.default;
 
 export default class MessageCreate extends Event {
     public name: EventName = "messageCreate";
@@ -16,7 +15,7 @@ export default class MessageCreate extends Event {
 
         if(client.user !== null) {
             if(msg.content.startsWith(`<@${client.user?.id}>`) || msg.content === `<@${client.user?.id}>`) {
-                const id = conf.discord.channels.cm_commands;
+                const id = config.discord.channels.cm_commands;
                 const commands = await (await Client.instance.getCommunityGuild()).channels.fetch(id);
                 if(commands?.type !== ChannelType.GuildText) return;
 

@@ -9,10 +9,11 @@ import * as config from "../resources/config.json" with { type: "json" };
 export default class Client extends Discord {
 
     public static instance: Client;
+    public readonly rcon_pass: string;
     public readonly eventMgr: EventManager;
     public readonly cmdMgr: CommandManager;
 
-    constructor(token: string) {
+    constructor(token: string, rcon_pass: string) {
         super({
             intents: [
                 GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
@@ -26,6 +27,7 @@ export default class Client extends Discord {
 
         Logger.info(`Starting ${this.user?.username == null ? "program" : this.user?.username} - current version: alpha`);
         Client.instance = this;
+        this.rcon_pass = rcon_pass;
         this.login(token);
 
         this.eventMgr = new EventManager();
@@ -33,11 +35,11 @@ export default class Client extends Discord {
     }
 
     public async getCommunityGuild() : Promise<Guild> {
-        return await this.guilds.fetch(config.default.discord.community_guild);
+        return await this.guilds.fetch(config.discord.community_guild);
     }
 
     public async getStaffGuild() : Promise<Guild> {
-        return await this.guilds.fetch(config.default.discord.staff_guild);
+        return await this.guilds.fetch(config.discord.staff_guild);
     }
 
     public getGuilds() : Promise<Guild>[] {
@@ -45,6 +47,6 @@ export default class Client extends Discord {
     }
 
     public getTeam() : string[] {
-        return config.default.discord.team;
+        return config.discord.team;
     }
 }

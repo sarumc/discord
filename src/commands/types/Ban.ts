@@ -17,15 +17,13 @@ import * as config from "../../../resources/config.json" with { type: "json" };
 import Logger from "../../utils/Logger.ts";
 import Client from "../../Client.ts";
 
-const conf = config.default;
-
 export default class Ban extends Command {
     public readonly usage = `/${message("cmd-ban-name")} <${message("cmd-ban-options-user-name")}> [${message("cmd-ban-options-reason-name")}] [${message("cmd-ban-options-ing-name")}]`;
 
     protected readonly requiredRoles: string[] = [
-        conf.discord.roles.mod,
-        conf.discord.roles.admin,
-        conf.discord.roles.owner,
+        config.discord.roles.mod,
+        config.discord.roles.admin,
+        config.discord.roles.owner,
     ];
 
     public readonly slashCommand = new SlashCommandBuilder()
@@ -98,9 +96,9 @@ export default class Ban extends Command {
     }
 
     private async fetchHorusChannel() {
-        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(conf.discord.channels.horus);
+        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus);
         if (!channel || channel.type !== ChannelType.GuildText) {
-            Logger.error(`${conf.discord.channels.horus} is not a text channel of the Hoku guild`);
+            Logger.error(`${config.discord.channels.horus} is not a text channel of the Hoku guild`);
             return null;
         }
         return channel;

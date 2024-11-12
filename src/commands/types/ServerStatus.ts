@@ -24,7 +24,7 @@ export default class ServerStatus extends Command {
     }
 
     private async fetchAndSendServerStatus(cmd: CommandInteraction): Promise<void> {
-        const serverInfo = await fetchBedrockServer(config.default.ip);
+        const serverInfo = await fetchBedrockServer(config.ip);
 
         if (serverInfo.online) {
             await this.sendServerStatus(cmd, serverInfo);
@@ -39,8 +39,8 @@ export default class ServerStatus extends Command {
                 .setTitle("Server status")
                 .setColor(Colors.Blue)
                 .addFields(
-                    { name: "IP", value: config.default.ip },
-                    { name: "Port", value: String(config.default.port) },
+                    { name: "IP", value: config.ip },
+                    { name: "Port", value: String(config.port) },
                     { name: "Joueurs", value: `${serverInfo.players.online}/${serverInfo.players.max}`},
                     { name: "Version", value: serverInfo.version }
                 )

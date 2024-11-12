@@ -33,8 +33,8 @@ export default class Ip extends Command {
             .setTitle("Server Information")
             .setColor(Colors.Blue)
             .addFields(
-                { name: "IP", value: config.default.ip },
-                { name: "Port", value: String(config.default.port) },
+                { name: "IP", value: config.ip },
+                { name: "Port", value: String(config.port) },
             )
         ;
     }

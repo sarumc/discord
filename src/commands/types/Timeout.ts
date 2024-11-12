@@ -18,7 +18,7 @@ import ms from "ms";
 
 export default class Timeout extends Command {
     public readonly usage = `/${message("cmd-timeout-name")} <${message("cmd-timeout-options-user-name")}> [${message("cmd-timeout-options-duration-name")}] [${message("cmd-timeout-options-reason-name")}] [${message("cmd-timeout-options-ing-name")}]`;
-    public readonly requiredRoles: string[] = [config.default.discord.roles.staff];
+    public readonly requiredRoles: string[] = [config.discord.roles.staff];
 
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-timeout-name"))

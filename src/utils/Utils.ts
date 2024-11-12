@@ -5,10 +5,6 @@ import * as config from "../../resources/config.json" with { type: "json" };
 import {GuildMember, EmbedBuilder, User, ChannelType} from "discord.js";
 import Client from "../Client.ts";
 
-import Rcon from "https://jsr.io/@c43721/rcon/0.0.3/src/rcon.ts";
-
-const conf = config.default;
-
 export function message(key: keyof typeof messages, params: (string | number)[] = []) : string {
     const messageList: Record<string, string | string[]> = messages;
     
@@ -39,7 +35,7 @@ export async function fetchBedrockServer(ip: string) {
     if (!ip) Logger.error("Minecraft Bedrock IP not supplied");
 
     try {
-        const res = await fetch(conf.query_api + `/${ip}`);
+        const res = await fetch(config.query_api + `/${ip}`);
         if(!res.ok) Logger.error("Query request failed : " + res.status);
 
         return await res.json();
@@ -54,7 +50,7 @@ export function getMinecraftUsername(user: User | GuildMember): string {
 }
 
 export async function sendToHorus(msg: EmbedBuilder | string) {
-    const id = conf.discord.channels.horus;
+    const id = config.discord.channels.horus;
     const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
     if(horus?.type !== ChannelType.GuildText) return;
 
@@ -68,22 +64,22 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
 }
 
 export async function sendRCONCommand(command: string): Promise<void> {
-	using client = new Rcon({
-		host: conf.ip,
-		port: conf.rcon.port,
-	});
+	// using client = new Rcon({
+	// 	host: config.ip,
+	// 	port: config.rcon.port,
+	// });
 
-	try {
-		const didAuthenticate = await client.authenticate(conf.rcon.password);
-		Logger.debug(didAuthenticate ? "Authenticate to the server" : "Could not authenticate");
+	// try {
+	// 	const didAuthenticate = await client.authenticate(conf.rcon.password);
+	// 	Logger.debug(didAuthenticate ? "Authenticate to the server" : "Could not authenticate");
 
-		const result = await client.execute(command);
-		Logger.debug(result);
+	// 	const result = await client.execute(command);
+	// 	Logger.debug(result);
 
-	} catch (error) {
-		Logger.error(error);
+	// } catch (error) {
+	// 	Logger.error(error);
 
-	} finally {
-		client.disconnect();
-	}
+	// } finally {
+	// 	client.disconnect();
+	// }
 }
