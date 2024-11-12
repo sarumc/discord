@@ -23,7 +23,7 @@ curl -fsSL https://deno.land/install.sh | sh
 
 Then, run the project:
 ```bash
-deno task run
+deno task run token="flkslfkds" rconPass="kfodfkdslfkdsl"
 ```
 
 You can also run it in a "dev" environment:
