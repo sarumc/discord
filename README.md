@@ -36,7 +36,7 @@ You can also use Docker for this project, which ensures a consistent build envir
 
 To build the Docker image:
 ```
-podman build --build-arg TOKEN=<discord_token> RCON_PASS=rcon_password -t discord:latest .
+podman build TOKEN=<discord_token> RCON_PASS=rcon_password -t discord:latest .
 ```
 
 To run the Docker container:
