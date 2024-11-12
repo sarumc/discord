@@ -19,7 +19,9 @@ jobs:
           deno-version: 'v2.0.2'  # Adjust to match the version used to create the lockfile
 
       - name: Cache Deno dependencies
-        run: deno cache src/**/*.ts
+        run: |
+          deno install
+          deno cache src/**/*.ts
 
       - name: Check TypeScript compilation
         run: deno check src/**/*.ts
