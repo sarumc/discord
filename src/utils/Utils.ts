@@ -16,7 +16,9 @@ export function message(key: keyof typeof messages, params: (string | number)[] 
     const words = message.match(/\{[^}]+\}/g);
     if (words) {
         for (let i = 0; i < words.length; i++) {
-            message = message.replace(words[i], String(params[i]));
+			if (typeof message === "string") {
+				message = message.replace(words[i], String(params[i]));
+			}
         }
     }
 
@@ -46,7 +48,7 @@ export async function fetchBedrockServer(ip: string) {
 }
 
 export function getMinecraftUsername(user: User | GuildMember): string {
-    return user.id;
+    return user.displayName;
 }
 
 export async function sendToHorus(msg: EmbedBuilder | string) {
@@ -63,23 +65,6 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
     else await horus.send({ content: msg })
 }
 
-export async function sendRCONCommand(command: string): Promise<void> {
-	// using client = new Rcon({
-	// 	host: config.ip,
-	// 	port: config.rcon.port,
-	// });
-
-	// try {
-	// 	const didAuthenticate = await client.authenticate(conf.rcon.password);
-	// 	Logger.debug(didAuthenticate ? "Authenticate to the server" : "Could not authenticate");
-
-	// 	const result = await client.execute(command);
-	// 	Logger.debug(result);
-
-	// } catch (error) {
-	// 	Logger.error(error);
-
-	// } finally {
-	// 	client.disconnect();
-	// }
+export async function sendRCONCommand(command: string): Promise<string> {
+	return command;
 }
