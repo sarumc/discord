@@ -10,7 +10,7 @@ export default {
         return `[${moment().format('HH:mm:ss')}] [${thread} Thread]`;
     },
     
-    info: function (content: string | any, thread = "Discord") {
+    info: function (content: string, thread = "Discord") {
         if (typeof content === 'string') {
             content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
         }
@@ -18,7 +18,7 @@ export default {
         console.log(`${this.timestamp(thread)} ${chalk.green('[INFO]')} : ${content}`);
     },
 
-    error: function (content: string | any, thread = "Discord") {
+    error: function (content: string, thread = "Discord") {
         if (typeof content === 'string') {
             content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
         }
@@ -26,7 +26,7 @@ export default {
         console.log(`${this.timestamp(thread)} ${chalk.red('[ERROR]')} : ${content}`);
     },
 
-    warn: function (content: string | any, thread = "Discord") {
+    warn: function (content: string, thread = "Discord") {
         if (typeof content === 'string') {
             content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
         }
@@ -34,7 +34,7 @@ export default {
         console.log(`${this.timestamp(thread)} ${chalk.redBright('[WARNING]')} : ${content}`);
     },
 
-    debug: function (content: string | any, thread = "Discord") {
+    debug: function (content: string, thread = "Discord") {
         if (typeof content === 'string') {
             content = content.replace(new RegExp(`${__dirname}/`, 'g'), './');
         }

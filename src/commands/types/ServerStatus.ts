@@ -9,7 +9,7 @@ export default class ServerStatus extends Command {
 
     protected readonly requiredRoles: string[] = [];
 
-    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
+    public readonly slashCommand: SlashCommandBuilder = new SlashCommandBuilder()
         .setName(message("cmd-serverstatus-name"))
         .setDescription(message("cmd-serverstatus-desc"))
     ;

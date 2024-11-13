@@ -14,9 +14,9 @@ export default class GuildMemberAdd extends Event {
     public async run(member: GuildMember) : Promise<void> {
         if (member.user.bot) return;
 
-        if(member.guild.id !== config.discord.community_guild) return;
+        if(member.guild.id !== config.default.discord.community_guild) return;
         
-        const id = config.discord.channels.cm_general;
+        const id = config.discord.default.channels.cm_general;
         const general = await (await Client.instance.getCommunityGuild()).channels.fetch(id);
         if(general?.type !== ChannelType.GuildText) return;
         

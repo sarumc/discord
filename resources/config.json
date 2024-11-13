@@ -1,10 +1,10 @@
 {
   "token": "MTIzOTEyOTE4ODAyNDMyNDEzNg.GtSUcZ.nYhkTkkPeC63yyQGgPs0SVHfsTR6Gb9Cpsa2pU",
-  "ip": "mcpe.plutonium.best",
+  "ip": "194.87.217.160",
   "port": 19132,
   "rcon": {
     "port": 6666,
-    "password": "toto"
+    "password": "fdsjfkdsjk"
   },
   "status_time": 10,
   "query_api": "https://api.mcsrvstat.us/bedrock/2",

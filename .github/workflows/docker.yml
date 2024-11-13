@@ -1,0 +1,26 @@
+name: Docker
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Push Podman Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Podman
+        run: sudo apt-get update && sudo apt-get install -y podman
+
+      - name: Login to GitHub Container Registry
+        run: echo ${{ secrets.GITHUB_TOKEN }} | podman login ghcr.io --username ${{ secrets.GITHUB_ACTOR }} --password-stdin
+
+      - name: Build and push Podman image
+        run: |
+          podman build -t ghcr.io/${{ github.repository }}:latest .
+          podman push ghcr.io/${{ github.repository }}:latest

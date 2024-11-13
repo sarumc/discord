@@ -16,7 +16,7 @@ export default class Ip extends Command {
 
     protected readonly requiredRoles: string[] = [];
 
-    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
+    public readonly slashCommand: SlashCommandBuilder = new SlashCommandBuilder()
         .setName(message("cmd-ip-name"))
         .setDescription(message("cmd-ip-desc"))
     ;
@@ -33,8 +33,8 @@ export default class Ip extends Command {
             .setTitle("Server Information")
             .setColor(Colors.Blue)
             .addFields(
-                { name: "IP", value: config.ip },
-                { name: "Port", value: String(config.port) },
+                { name: "IP", value: config.default.ip },
+                { name: "Port", value: String(config.default.port) },
             )
         ;
     }

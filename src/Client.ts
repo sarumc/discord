@@ -36,11 +36,11 @@ export default class Client extends Discord {
     }
 
     public async getCommunityGuild() : Promise<Guild> {
-        return await this.guilds.fetch(config.discord.community_guild);
+        return await this.guilds.fetch(config.default.discord.community_guild);
     }
 
     public async getStaffGuild() : Promise<Guild> {
-        return await this.guilds.fetch(config.discord.staff_guild);
+        return await this.guilds.fetch(config.default.discord.staff_guild);
     }
 
     public getGuilds() : Promise<Guild>[] {

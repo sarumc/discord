@@ -23,7 +23,7 @@ import Client from "../../Client.ts";
 export default class Kick extends Command {
     public readonly usage = `/${message("cmd-kick-name")} <${message("cmd-kick-options-user-name")}> [${message("cmd-kick-options-reason-name")}] [${message("cmd-kick-options-ing-name")}]`;
 
-    protected readonly requiredRoles: string[] = [config.discord.roles.staff];
+    protected readonly requiredRoles: string[] = [config.default.discord.roles.staff];
 
     public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
         .setName(message("cmd-kick-name"))

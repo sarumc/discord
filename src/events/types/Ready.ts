@@ -22,7 +22,7 @@ export default class Ready extends Event {
         // TODO : status of the sever updating every 10min, in the channel status
 
         Logger.info(`${client.user?.tag} has been enabled`);
-        await sendToHorus("I'M BACK BABY, READY TO WORK !");
+        // await sendToHorus("I'M BACK BABY, READY TO WORK !");
     }
 
     private firstStatus() {
@@ -30,12 +30,12 @@ export default class Ready extends Event {
             status: "idle",
             activities: [
                 {
-                    name: `${config.ip} | ${config.port}`,
+                    name: `${config.default.ip} | ${config.default.port}`,
                     type: ActivityType.Watching,
                 }
             ]
         });
 
-        setTimeout(() => {}, 1000 * config.status_time);
+        setTimeout(() => {});
     }
 }

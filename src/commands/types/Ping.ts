@@ -10,7 +10,7 @@ export default class Ping extends Command {
 
     protected readonly requiredRoles: string[] = [];
 
-    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
+    public readonly slashCommand: SlashCommandBuilder = new SlashCommandBuilder()
         .setName(message("cmd-ping-name"))
         .setDescription(message("cmd-ping-desc"))
     ;

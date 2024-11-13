@@ -12,7 +12,7 @@ export default class GuildMemberAdd extends Event {
 
     public async run(oldMember: GuildMember, newMember: GuildMember): Promise<void> {
         if (newMember.user.bot) return;
-        if (newMember.guild.id !== config.discord.community_guild) return;
+        if (newMember.guild.id !== config.default.discord.community_guild) return;
 
         if (oldMember.premiumSince !== newMember.premiumSince) {
             if (newMember.premiumSince) {
@@ -25,7 +25,7 @@ export default class GuildMemberAdd extends Event {
                 // ToDo : set in game role
 
                 try {
-                    const channel = await Client.instance.channels.fetch(config.discord.channels.cm_general);
+                    const channel = await Client.instance.channels.fetch(config.default.discord.channels.cm_general);
                     if (!(channel instanceof TextChannel)) return;
 
                     await channel.send({ embeds: [embed] });

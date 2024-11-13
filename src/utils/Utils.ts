@@ -52,7 +52,7 @@ export function getMinecraftUsername(user: User | GuildMember): string {
 }
 
 export async function sendToHorus(msg: EmbedBuilder | string) {
-    const id = config.discord.channels.horus;
+    const id = config.default.discord.channels.horus;
     const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
     if(horus?.type !== ChannelType.GuildText) return;
 

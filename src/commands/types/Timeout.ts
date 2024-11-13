@@ -18,7 +18,7 @@ import ms from "ms";
 
 export default class Timeout extends Command {
     public readonly usage = `/${message("cmd-timeout-name")} <${message("cmd-timeout-options-user-name")}> [${message("cmd-timeout-options-duration-name")}] [${message("cmd-timeout-options-reason-name")}] [${message("cmd-timeout-options-ing-name")}]`;
-    public readonly requiredRoles: string[] = [config.discord.roles.staff];
+    public readonly requiredRoles: string[] = [config.default.discord.roles.staff];
 
     public readonly slashCommand = new SlashCommandBuilder()
         .setName(message("cmd-timeout-name"))
@@ -67,7 +67,7 @@ export default class Timeout extends Command {
         try {
             await this.sendTimeoutMessageToHorus(user, duration, reason);
             await this.sendTimeoutMessageToUser(cmd, user, duration, reason);
-            await cmd.reply({ content: message("timeout-message", [user.id]), ephemeral: true });
+            await cmd.reply({ content: message("timeout-message", [user.username]), ephemeral: true });
 
             const member = await cmd.guild?.members.fetch(user.id);
             if (member) {

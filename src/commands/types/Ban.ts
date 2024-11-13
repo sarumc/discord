@@ -21,9 +21,9 @@ export default class Ban extends Command {
     public readonly usage = `/${message("cmd-ban-name")} <${message("cmd-ban-options-user-name")}> [${message("cmd-ban-options-reason-name")}] [${message("cmd-ban-options-ing-name")}]`;
 
     protected readonly requiredRoles: string[] = [
-        config.discord.roles.mod,
-        config.discord.roles.admin,
-        config.discord.roles.owner,
+        config.default.discord.roles.mod,
+        config.default.discord.roles.admin,
+        config.default.discord.roles.owner,
     ];
 
     public readonly slashCommand = new SlashCommandBuilder()
