@@ -12,7 +12,7 @@ args.forEach(arg => {
 	argMap[key] = value;
 });
 
-if (Object.keys(argsMaps).length !== 2) {
+if (Object.keys(argMap).length !== 2) {
     Logger.error("Error: Exactly two arguments are required.");
     process.exit(1);
 }
@@ -20,8 +20,8 @@ if (Object.keys(argsMaps).length !== 2) {
 const configPath = path.join(process.cwd(), "resources", "config.json");
 const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
 
-const token = argsMaps.token || "default-token";
-const rconPass = argsMaps.rconPass || "default-rcon-password";
+const token = argMap.token || "default-token";
+const rconPass = argMap.rconPass || "default-rcon-password";
 
 config.token = token;
 config.rcon.password = rconPass;
