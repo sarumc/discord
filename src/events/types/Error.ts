@@ -8,6 +8,6 @@ export default class Error extends Event {
 
     // deno-lint-ignore no-explicit-any
     public run(err: any) : void {
-        Logger.error(`Client error -> ${err}`);
+        Logger.error(`Client error: ${err}`);
     }
 }
