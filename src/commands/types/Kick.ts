@@ -68,7 +68,7 @@ export default class Kick extends Command {
     }
 
     private async handleKickAction(cmd: CommandInteraction, user: User, reason: string): Promise<void> {
-        const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus) as TextChannel | null;
+        const horusChannel = await (await Client.instance.getStaffGuild()).channels.fetch(config.default.discord.channels.horus) as TextChannel | null;
         if (horusChannel !== null && !this.validateHorusChannel(horusChannel)) return;
 
         await this.sendKickMessageToHorus(cmd, user, reason);
@@ -85,7 +85,7 @@ export default class Kick extends Command {
 
     private validateHorusChannel(horusChannel: TextChannel | null): boolean {
         if (!horusChannel || horusChannel.type !== ChannelType.GuildText) {
-            Logger.error(`${config.discord.channels.horus} is not a text channel of the Hoku guild`);
+            Logger.error(`${config.default.discord.channels.horus} is not a text channel of the Hoku guild`);
             return false;
         }
         return true;

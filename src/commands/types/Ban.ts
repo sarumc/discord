@@ -96,9 +96,9 @@ export default class Ban extends Command {
     }
 
     private async fetchHorusChannel() {
-        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(config.discord.channels.horus);
+        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(config.default.discord.channels.horus);
         if (!channel || channel.type !== ChannelType.GuildText) {
-            Logger.error(`${config.discord.channels.horus} is not a text channel of the Hoku guild`);
+            Logger.error(`${config.default.discord.channels.horus} is not a text channel of the Hoku guild`);
             return null;
         }
         return channel;

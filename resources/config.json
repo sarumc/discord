@@ -4,7 +4,7 @@
   "port": 19132,
   "rcon": {
     "port": 6666,
-    "password": "fdsjfkdsjk"
+    "password": "coucou"
   },
   "status_time": 10,
   "query_api": "https://api.mcsrvstat.us/bedrock/2",

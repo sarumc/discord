@@ -48,6 +48,6 @@ export default class Client extends Discord {
     }
 
     public getTeam() : string[] {
-        return config.discord.team;
+        return config.default.discord.team;
     }
 }

@@ -18,7 +18,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y podman
 
       - name: Login to GitHub Container Registry
-        run: echo ${{ secrets.GITHUB_TOKEN }} | podman login ghcr.io --username ${{ secrets.GITHUB_ACTOR }} --password-stdin
+        run: echo ${{ secrets.GITHUB_TOKEN }} | podman login ghcr.io --username ${{ github.actor }} --password-stdin
 
       - name: Build and push Podman image
         run: |

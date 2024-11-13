@@ -2,8 +2,7 @@ import {
     CommandInteraction,
     EmbedBuilder,
     Colors,
-    SlashCommandBuilder,
-    SlashCommandOptionsOnlyBuilder
+    SlashCommandBuilder
 } from "discord.js";
 import { message } from "../../utils/Utils.ts";
 

@@ -34,7 +34,7 @@ export default abstract class Command {
 
     private async validateCommand(cmd: CommandInteraction): Promise<boolean> {
         if (cmd.channelId !== config.default.discord.channels.cm_commands) {
-            await cmd.reply({ content: message("not-in-commands", [config.discord.channels.cm_commands ?? ""]), ephemeral: true });
+            await cmd.reply({ content: message("not-in-commands", [config.default.discord.channels.cm_commands ?? ""]), ephemeral: true });
             return false;
         }
 

@@ -5,6 +5,9 @@ import * as config from "../../resources/config.json" with { type: "json" };
 import {GuildMember, EmbedBuilder, User, ChannelType} from "discord.js";
 import Client from "../Client.ts";
 
+import { Rcon } from "rcon-client";
+import Database from "../utils/Database.ts";
+
 export function message(key: keyof typeof messages, params: (string | number)[] = []) : string {
     const messageList: Record<string, string | string[]> = messages;
     
@@ -37,7 +40,7 @@ export async function fetchBedrockServer(ip: string) {
     if (!ip) Logger.error("Minecraft Bedrock IP not supplied");
 
     try {
-        const res = await fetch(config.query_api + `/${ip}`);
+        const res = await fetch(config.default.query_api + `/${ip}`);
         if(!res.ok) Logger.error("Query request failed : " + res.status);
 
         return await res.json();
@@ -47,8 +50,18 @@ export async function fetchBedrockServer(ip: string) {
     }
 }
 
-export function getMinecraftUsername(user: User | GuildMember): string {
-    return user.displayName;
+export async function getMinecraftUsername(user: User | GuildMember): Promise<string> {
+    const db = new Database();
+
+    try {
+        const result = await db.getPlayerLinkInfo(user.id);
+
+        if (result.length > 0) {
+            return result[0].name;
+        }
+    } catch (error) {
+        Logger.error("An error occurred while fetching the in-game username: " + error);
+    }
 }
 
 export async function sendToHorus(msg: EmbedBuilder | string) {
@@ -65,6 +78,13 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
     else await horus.send({ content: msg })
 }
 
-export async function sendRCONCommand(command: string): Promise<string> {
-	return command;
+export async function sendRCONCommand(command: string): Promise<void> {
+	const rcon = await Rcon.connect({
+		host: config.default.ip,
+		port: config.default.rcon.port,
+		password: config.default.rcon.password
+	});
+
+	Logger.debug(await rcon.send(command));
+	rcon.end();
 }

@@ -5,7 +5,6 @@ import Client from "../../Client.ts";
 import Logger from "../../utils/Logger.ts";
 
 import * as config from "../../../resources/config.json" with { type: "json" }
-import { sendToHorus } from "../../utils/Utils.ts";
 
 const client: Client = Client.instance;
 
@@ -17,15 +16,6 @@ export default class Ready extends Event {
 
     public async run() : Promise<void> {
         await client.cmdMgr.register();
-        this.firstStatus();
-
-        // TODO : status of the sever updating every 10min, in the channel status
-
-        Logger.info(`${client.user?.tag} has been enabled`);
-        // await sendToHorus("I'M BACK BABY, READY TO WORK !");
-    }
-
-    private firstStatus() {
         client.user?.setPresence({
             status: "idle",
             activities: [
@@ -35,7 +25,6 @@ export default class Ready extends Event {
                 }
             ]
         });
-
-        setTimeout(() => {});
+        Logger.info(`${client.user?.tag} has been enabled`);
     }
 }
