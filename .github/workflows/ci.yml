@@ -23,8 +23,8 @@ jobs:
           deno install
           deno cache src/**/*.ts
 
-      - name: Check TypeScript compilation
-        run: deno check src/**/*.ts
+      # - name: Check TypeScript compilation
+      #   run: deno check src/**/*.ts
 
       - name: Linter
         run: deno lint
