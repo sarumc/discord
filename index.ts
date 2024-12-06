@@ -23,9 +23,16 @@ const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
 const token = argMap.token || "default-token";
 const rconPass = argMap.rconPass || "default-rcon-password";
 
+const dbUser = argMap.dbUser || "default-database-user";
+const dbPass = argMap.dbPass || "default-database-password";
+const dbName = argMap.dbName || "default-database-name";
+
 config.token = token;
 config.rcon.password = rconPass;
 
-fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
+config.database.user = dbUser;
+config.database.password = dbPass;
+config.database.name = dbName;
 
-new Client(config.token, config.rcon.password);
+fs.writeFileSync(configPath, JSON.stringify(config, null, 4));
+new Client(config.token);

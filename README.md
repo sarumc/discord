@@ -23,7 +23,7 @@ curl -fsSL https://deno.land/install.sh | sh
 
 Then, run the project:
 ```bash
-deno task run token="flkslfkds" rconPass="kfodfkdslfkdsl"
+deno task run token="<discord_token>" rconPass="<password_rcon> dbUser="<database_user>" dbPass="<database_pass>" dbName="<database_name>""
 ```
 
 You can also run it in a "dev" environment:
@@ -36,7 +36,7 @@ You can also use Docker for this project, which ensures a consistent build envir
 
 To build the Docker image:
 ```
-podman build --build-arg TOKEN=<discord_token> --build-arg RCON_PASS=rcon_password -t discord:latest .
+podman build --build-arg TOKEN= --build-arg RCON_PASS= --build-arg DB_USER= --build-arg DB_PASS=  --build-arg DB_NAME= -t discord:latest .
 ```
 
 To run the Docker container:

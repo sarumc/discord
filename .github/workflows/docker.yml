@@ -22,5 +22,11 @@ jobs:
 
       - name: Build and push Podman image
         run: |
-          podman build -t ghcr.io/${{ github.repository }}:latest .
+          podman build \
+            --build-arg TOKEN=${{ secrets.DISCORD_TOKEN }} \
+            --build-arg RCON_PASS=${{ secrets.RCON_PASSWORD }} \
+            --build-arg DB_USER=${{ secrets.DATABASE_USER }} \
+            --build-arg DB_PASS=${{ secrets.DATABASE_PASSWORD }} \
+            --build-arg DB_NAME=${{ secrets.DATABASE_NAME }} \
+            -t ghcr.io/${{ github.repository }}:latest .
           podman push ghcr.io/${{ github.repository }}:latest

@@ -8,10 +8,9 @@ export default class Database {
     constructor() {
         this.pool = mariadb.createPool({
             host: config.default.ip,
-            user: 'yourUsername',
-            password: 'yourPassword',
-            database: 'yourDatabase',
-            connectionLimit: 5
+            user: config.default.database.user,
+            password: config.default.database.password,
+            database: config.default.database.name
         });
     }
 

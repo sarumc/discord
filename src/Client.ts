@@ -9,11 +9,10 @@ import * as config from "../resources/config.json" with { type: "json" };
 export default class Client extends Discord {
 
     public static instance: Client;
-    public readonly rcon_pass: string;
     public readonly eventMgr: EventManager;
     public readonly cmdMgr: CommandManager;
 
-    constructor(token: string, rcon_pass: string) {
+    constructor(token: string) {
         super({
             intents: [
                 GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
@@ -27,9 +26,8 @@ export default class Client extends Discord {
 
         Logger.info(`Starting ${this.user?.username == null ? "program" : this.user?.username} - current version: alpha`);
         Client.instance = this;
-		this.rcon_pass = rcon_pass;
 
-        this.login(token).then(r => Logger.debug(r));
+        this.login(token);
 
         this.eventMgr = new EventManager();
         this.cmdMgr = new CommandManager();
