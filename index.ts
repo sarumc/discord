@@ -12,7 +12,7 @@ args.forEach(arg => {
 	argMap[key] = value;
 });
 
-if (Object.keys(argMap).length !== 2) {
+if (Object.keys(argMap).length !== 5) {
     Logger.error("Error: Exactly two arguments are required.");
     process.exit(1);
 }
