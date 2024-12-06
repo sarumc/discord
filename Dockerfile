@@ -8,7 +8,7 @@ ENV TOKEN="blank"
 ENV RCON_PASS="blank"
 
 RUN deno install
-ENTRYPOINT ["deno", "task", "run", "token=${TOKEN}", "rconPass=${RCON_PASS}"]
+ENTRYPOINT ["deno", "task", "run", "token=${TOKEN}", "rconPass=${RCON_PASS}", "dbUser=${DB_USER}", "dbPass=${DB_PASS}", "dbName=${DB_NAME}"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD deno eval "console.log('Health check');"
