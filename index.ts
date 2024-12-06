@@ -34,5 +34,5 @@ config.database.user = dbUser;
 config.database.password = dbPass;
 config.database.name = dbName;
 
-fs.writeFileSync(configPath, JSON.stringify(config, null, 4));
+fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
 new Client(config.token);
