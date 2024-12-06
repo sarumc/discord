@@ -26,7 +26,7 @@ jobs:
 
       - name: Build and push Podman image
         run: |
-          podman build \
+          podman build --format docker \
             --build-arg TOKEN=${{ secrets.DISCORD_TOKEN }} \
             --build-arg RCON_PASS=${{ secrets.RCON_PASSWORD }} \
             --build-arg DB_USER=${{ secrets.DATABASE_USER }} \
