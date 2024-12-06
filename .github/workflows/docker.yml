@@ -22,7 +22,7 @@ jobs:
         run: echo "REPO_NAME=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
       - name: Login to GitHub Container Registry
-        run: echo ${{ secrets.GITHUB_TOKEN }} | podman login ghcr.io --username ${{ github.actor }} --password-stdin
+        run: echo ${{ secrets.GHCR_TOKEN }} | podman login ghcr.io --username ${{ github.actor }} --password-stdin
 
       - name: Build and push Podman image
         run: |
