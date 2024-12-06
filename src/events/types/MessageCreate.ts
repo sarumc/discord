@@ -14,6 +14,8 @@ export default class MessageCreate extends Event {
         if (msg.author.bot) return;
 
         if(client.user !== null) {
+            if (msg.guild?.id !== config.default.discord.community_guild) return;
+            
             if(msg.content.startsWith(`<@${client.user?.id}>`) || msg.content === `<@${client.user?.id}>`) {
                 const id = config.default.discord.channels.cm_commands;
                 const commands = await (await Client.instance.getCommunityGuild()).channels.fetch(id);
