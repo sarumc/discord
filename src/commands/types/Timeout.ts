@@ -85,20 +85,17 @@ export default class Timeout extends Command {
 
     private async sendTimeoutMessageToHorus(cmd: CommandInteraction, user: User, duration: string, reason: string): Promise<void> {
         if (!(!(cmd.member instanceof GuildMember) || cmd.member.partial)) {
-            await user.send({
-                embeds: [
-                    new EmbedBuilder()
-                        .setTitle(message("timeout-message", [user.username ?? "unknown"]))
-                        .addFields(
-                            {name: "Reason", value: reason},
-                            {name: "Duration", value: duration},
-                            {name: "Mods", value: `<@${cmd.member.id}>`},
-                            {name: "Platform", value: "Discord"}
-                        )
-                        .setFooter({text: `ID : ${user.id} ・ ${getFormattedDate()}`})
-                        .setColor(Colors.Blue)
-                ],
-            });
+            await sendToHorus(new EmbedBuilder()
+                    .setTitle(message("timeout-message", [user.username ?? "unknown"]))
+                    .addFields(
+                        {name: "Reason", value: reason},
+                        {name: "Duration", value: duration},
+                        {name: "Mods", value: `<@${cmd.member.id}>`},
+                        {name: "Platform", value: "Discord"}
+                    )
+                    .setFooter({text: `ID : ${user.id} ・ ${getFormattedDate()}`})
+                    .setColor(Colors.Blue)
+            );
         }
     }
 
