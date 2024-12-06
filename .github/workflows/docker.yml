@@ -17,6 +17,10 @@ jobs:
       - name: Set up Podman
         run: sudo apt-get update && sudo apt-get install -y podman
 
+      - name: Set lowercase repository name
+        id: lowercase_repo
+        run: echo "REPO_NAME=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
       - name: Login to GitHub Container Registry
         run: echo ${{ secrets.GITHUB_TOKEN }} | podman login ghcr.io --username ${{ github.actor }} --password-stdin
 
@@ -28,5 +32,5 @@ jobs:
             --build-arg DB_USER=${{ secrets.DATABASE_USER }} \
             --build-arg DB_PASS=${{ secrets.DATABASE_PASSWORD }} \
             --build-arg DB_NAME=${{ secrets.DATABASE_NAME }} \
-            -t ghcr.io/${{ github.repository }}:latest .
-          podman push ghcr.io/${{ github.repository }}:latest
+            -t ghcr.io/${REPO_NAME}:latest .
+          podman push ghcr.io/${REPO_NAME}:latest
