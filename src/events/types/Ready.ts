@@ -16,6 +16,7 @@ export default class Ready extends Event {
 
     public async run() : Promise<void> {
         await client.cmdMgr.register();
+
         client.user?.setPresence({
             status: "idle",
             activities: [
