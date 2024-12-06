@@ -7,6 +7,7 @@ import Client from "../Client.ts";
 
 import { Rcon } from "rcon-client";
 import Database from "../utils/Database.ts";
+import ping from 'ping';
 
 export function message(key: keyof typeof messages, params: (string | number)[] = []) : string {
     const messageList: Record<string, string | string[]> = messages;
@@ -76,6 +77,15 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
 
     if(msg instanceof EmbedBuilder) await horus.send({ embeds: [msg] });
     else await horus.send({ content: msg })
+}
+
+export async function isServerOnline(ip: string, port: string): Promise<boolean> {
+    try {
+        const result = await ping.promise.probe(`${ip}:${port}`);
+        return result.alive;
+    } catch {
+        return false;
+    }
 }
 
 export async function sendRCONCommand(command: string): Promise<void> {

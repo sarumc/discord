@@ -1,6 +1,7 @@
 import mariadb from 'npm:mariadb';
 import Logger from "./Logger.ts";
 import * as config from "../../resources/config.json" with { type: "json" };
+import { isServerOnline } from "./Utils.ts";
 
 export default class Database {
     private pool: mariadb.Pool;

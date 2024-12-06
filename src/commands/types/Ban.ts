@@ -11,7 +11,7 @@ import {
     CommandInteractionOptionResolver,
     SlashCommandBuilder
 } from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import { getFormattedDate, getMinecraftUsername, isServerOnline, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };
 import Logger from "../../utils/Logger.ts";
@@ -53,15 +53,18 @@ export default class Ban extends Command {
         const reason: string | null = (cmd.options as CommandInteractionOptionResolver).getString(message("cmd-ban-options-reason-name")) || "No reason provided";
         const ing: boolean | null = (cmd.options as CommandInteractionOptionResolver).getBoolean(message("cmd-ban-options-ing-name")) || false;
 
-        // Check if the user is valid and not the command initiator
         if (!user || !(cmd.member instanceof GuildMember) || user.id === cmd.member.id) {
             await cmd.reply({ content: message("self-sanctions"), ephemeral: true });
             return;
         }
 
-        // Handle ban based on whether it's an in-game ban or a Discord ban
         if (ing) {
-            await this.handleRconBan(user, reason);
+            if(await isServerOnline(config.default.ip, config.default.rcon.port)) {
+                await this.handleRconBan(user, reason);
+            } else {
+                Logger.error("The server is not online");
+                await cmd.reply({ content: message("server-offline"), ephemeral: true });
+            }
         } else {
             await this.handleBanAction(cmd, user, reason);
         }
@@ -87,7 +90,7 @@ export default class Ban extends Command {
     }
 
     private async handleRconBan(user: User, reason: string): Promise<void> {
-        try {
+        try {            
             const minecraftUsername = getMinecraftUsername(user);
             await sendRCONCommand(`/ban ${minecraftUsername} ${reason}`);
         } catch (error) {
