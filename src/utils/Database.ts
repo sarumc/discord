@@ -10,7 +10,8 @@ export default class Database {
             host: config.default.ip,
             user: config.default.database.user,
             password: config.default.database.password,
-            database: config.default.database.name
+            database: config.default.database.name,
+            connectionLimit: 50
         });
     }
 
@@ -27,6 +28,9 @@ export default class Database {
     }
 
     async getPlayerLinkInfo(playerId: string) {
+        // ToDo : either a queue for handling mutliple connection 
+        //        or using this fucking rest-api that is clearly not finished
+
         let conn;
         try {
             conn = await this.getConnection();
