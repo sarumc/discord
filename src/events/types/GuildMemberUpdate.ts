@@ -5,7 +5,6 @@ import Client from "../../Client.ts";
 import Logger from "../../utils/Logger.ts";
 
 import * as config from "../../../resources/config.json" with { type: "json" };
-const conf = config.default;
 
 export default class GuildMemberAdd extends Event {
     public name: EventName = "guildMemberUpdate";
@@ -13,7 +12,7 @@ export default class GuildMemberAdd extends Event {
 
     public async run(oldMember: GuildMember, newMember: GuildMember): Promise<void> {
         if (newMember.user.bot) return;
-        if (newMember.guild.id !== conf.discord.community_guild) return;
+        if (newMember.guild.id !== config.default.discord.community_guild) return;
 
         if (oldMember.premiumSince !== newMember.premiumSince) {
             if (newMember.premiumSince) {
@@ -26,7 +25,7 @@ export default class GuildMemberAdd extends Event {
                 // ToDo : set in game role
 
                 try {
-                    const channel = await Client.instance.channels.fetch(conf.discord.channels.cm_general);
+                    const channel = await Client.instance.channels.fetch(config.default.discord.channels.cm_general);
                     if (!(channel instanceof TextChannel)) return;
 
                     await channel.send({ embeds: [embed] });

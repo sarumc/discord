@@ -2,8 +2,7 @@ import {
     CommandInteraction,
     EmbedBuilder,
     Colors,
-    SlashCommandBuilder,
-    SlashCommandOptionsOnlyBuilder
+    SlashCommandBuilder
 } from "discord.js";
 import { message } from "../../utils/Utils.ts";
 
@@ -16,7 +15,7 @@ export default class Ip extends Command {
 
     protected readonly requiredRoles: string[] = [];
 
-    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
+    public readonly slashCommand: SlashCommandBuilder = new SlashCommandBuilder()
         .setName(message("cmd-ip-name"))
         .setDescription(message("cmd-ip-desc"))
     ;

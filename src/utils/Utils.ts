@@ -5,9 +5,9 @@ import * as config from "../../resources/config.json" with { type: "json" };
 import {GuildMember, EmbedBuilder, User, ChannelType} from "discord.js";
 import Client from "../Client.ts";
 
-// import { Rcon } from "https://deno.land/x/rcon_client@v2.1.0/mod.ts";
-
-const conf = config.default;
+import { Rcon } from "rcon-client";
+import Database from "../utils/Database.ts";
+import ping from 'ping';
 
 export function message(key: keyof typeof messages, params: (string | number)[] = []) : string {
     const messageList: Record<string, string | string[]> = messages;
@@ -20,7 +20,9 @@ export function message(key: keyof typeof messages, params: (string | number)[] 
     const words = message.match(/\{[^}]+\}/g);
     if (words) {
         for (let i = 0; i < words.length; i++) {
-            message = message.replace(words[i], String(params[i]));
+			if (typeof message === "string") {
+				message = message.replace(words[i], String(params[i]));
+			}
         }
     }
 
@@ -39,7 +41,7 @@ export async function fetchBedrockServer(ip: string) {
     if (!ip) Logger.error("Minecraft Bedrock IP not supplied");
 
     try {
-        const res = await fetch(conf.query_api + `/${ip}`);
+        const res = await fetch(config.default.query_api + `/${ip}`);
         if(!res.ok) Logger.error("Query request failed : " + res.status);
 
         return await res.json();
@@ -49,12 +51,22 @@ export async function fetchBedrockServer(ip: string) {
     }
 }
 
-export function getMinecraftUsername(user: User | GuildMember): string {
-    return user.id;
+export async function getMinecraftUsername(user: User | GuildMember): Promise<string> {
+    const db = new Database();
+
+    try {
+        const result = await db.getPlayerLinkInfo(user.id);
+
+        if (result.length > 0) {
+            return result[0].name;
+        }
+    } catch (error) {
+        Logger.error("An error occurred while fetching the in-game username: " + error);
+    }
 }
 
 export async function sendToHorus(msg: EmbedBuilder | string) {
-    const id = conf.discord.channels.horus;
+    const id = config.default.discord.channels.horus;
     const horus = await (await Client.instance.getStaffGuild()).channels.fetch(id);
     if(horus?.type !== ChannelType.GuildText) return;
 
@@ -67,21 +79,22 @@ export async function sendToHorus(msg: EmbedBuilder | string) {
     else await horus.send({ content: msg })
 }
 
-// deno-lint-ignore no-unused-vars
-export async function sendRCONCommand(command: string, ...parameters: string[]): Promise<void> {
-    /*const client = new Rcon({
-        hostname: conf.ip,
-        port: conf.rcon.port,
-        password: conf.rcon.password
-    });
-
+export async function isServerOnline(ip: string, port: string): Promise<boolean> {
     try {
-        await client.connect();
-        const message = await client.send(command + " " + parameters.join(" "));
-        Logger.debug(message);
-    } catch (error) {
-        Logger.error(error);
-    } finally {
-        client.close();
-    }*/
+        const result = await ping.promise.probe(`${ip}:${port}`);
+        return result.alive;
+    } catch {
+        return false;
+    }
+}
+
+export async function sendRCONCommand(command: string): Promise<void> {
+	const rcon = await Rcon.connect({
+		host: config.default.ip,
+		port: config.default.rcon.port,
+		password: config.default.rcon.password
+	});
+
+	Logger.debug(await rcon.send(command));
+	rcon.end();
 }

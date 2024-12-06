@@ -5,10 +5,8 @@ import Client from "../../Client.ts";
 import Logger from "../../utils/Logger.ts";
 
 import * as config from "../../../resources/config.json" with { type: "json" }
-import { sendToHorus } from "../../utils/Utils.ts";
 
 const client: Client = Client.instance;
-const conf = config.default;
 
 export default class Ready extends Event {
     public name: EventName = "ready";
@@ -18,24 +16,16 @@ export default class Ready extends Event {
 
     public async run() : Promise<void> {
         await client.cmdMgr.register();
-        this.firstStatus();
 
-        // TODO : status of the sever updating every 10min, in the channel status
-
-        Logger.info(`${client.user?.tag} has been enabled`);
-    }
-
-    private firstStatus() {
         client.user?.setPresence({
             status: "idle",
             activities: [
                 {
-                    name: `${conf.ip} | ${conf.port}`,
+                    name: `${config.default.ip} | ${config.default.port}`,
                     type: ActivityType.Watching,
                 }
             ]
         });
-
-        setTimeout(() => {}, 1000 * conf.status_time);
+        Logger.info(`${client.user?.tag} has been enabled`);
     }
 }

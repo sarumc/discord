@@ -30,7 +30,7 @@
     "cmd-serverstatus-desc": "Get the status and some informations of the server",
 
     "cmd-ip-name": "ip",
-    "cmd-ip-desc": "Get a link that setup Hoku in your servers list and open Minecraft for you !",
+    "cmd-ip-desc": "Retrieve server IP address",
 
     "cmd-reload-name": "reload",
     "cmd-reload-desc": "Reload all commands",

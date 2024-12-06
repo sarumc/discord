@@ -1,7 +1,7 @@
 import { message } from "../../utils/Utils.ts";
 import Client from "../../Client.ts";
 import Command from "../Command.ts";
-import { CommandInteraction, EmbedBuilder, Colors, SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "discord.js";
+import { CommandInteraction, EmbedBuilder, Colors, SlashCommandBuilder } from "discord.js";
 
 const client: Client = Client.instance;
 
@@ -10,7 +10,7 @@ export default class Ping extends Command {
 
     protected readonly requiredRoles: string[] = [];
 
-    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
+    public readonly slashCommand: SlashCommandBuilder = new SlashCommandBuilder()
         .setName(message("cmd-ping-name"))
         .setDescription(message("cmd-ping-desc"))
     ;

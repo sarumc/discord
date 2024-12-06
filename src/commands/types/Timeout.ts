@@ -10,7 +10,7 @@ import {
     SlashCommandBooleanOption,
     CommandInteractionOptionResolver
 } from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import { getFormattedDate, getMinecraftUsername, isServerOnline, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };
 import Logger from "../../utils/Logger.ts";
@@ -56,18 +56,23 @@ export default class Timeout extends Command {
 
         if (!user) return;
 
-        if (!ing) {
-            await this.handleDiscordTimeout(cmd, user, duration, reason);
+        if (ing) {
+            if(await isServerOnline(config.default.ip, config.default.rcon.port)) {
+                await this.handleRCONTimeout(user, duration, reason);
+            } else {
+                Logger.error("The server is not online");
+                await cmd.reply({ content: message("server-offline"), ephemeral: true });
+            }
         } else {
-            await this.handleRCONTimeout(user, duration, reason);
+            await this.handleDiscordTimeout(cmd, user, duration, reason);
         }
     }
 
     private async handleDiscordTimeout(cmd: CommandInteraction, user: User, duration: string, reason: string): Promise<void> {
         try {
-            await this.sendTimeoutMessageToHorus(user, duration, reason);
+            await this.sendTimeoutMessageToHorus(cmd, user, duration, reason);
             await this.sendTimeoutMessageToUser(cmd, user, duration, reason);
-            await cmd.reply({ content: message("timeout-message", [user.id]), ephemeral: true });
+            await cmd.reply({ content: message("timeout-message", [user.username]), ephemeral: true });
 
             const member = await cmd.guild?.members.fetch(user.id);
             if (member) {
@@ -78,17 +83,20 @@ export default class Timeout extends Command {
         }
     }
 
-    private async sendTimeoutMessageToHorus(user: User, duration: string, reason: string): Promise<void> {
-        await sendToHorus(new EmbedBuilder()
-            .setTitle(message("timeout-message", [user.username ?? "unknown"]))
-            .addFields(
-                { name: "Reason", value: reason },
-                { name: "Duration", value: duration },
-                { name: "Platform", value: "Discord" }
-            )
-            .setFooter({ text: `ID : ${user.id} ・ ${getFormattedDate()}` })
-            .setColor(Colors.Blue)
-        );
+    private async sendTimeoutMessageToHorus(cmd: CommandInteraction, user: User, duration: string, reason: string): Promise<void> {
+        if (!(!(cmd.member instanceof GuildMember) || cmd.member.partial)) {
+            await sendToHorus(new EmbedBuilder()
+                    .setTitle(message("timeout-message", [user.username ?? "unknown"]))
+                    .addFields(
+                        {name: "Reason", value: reason},
+                        {name: "Duration", value: duration},
+                        {name: "Mods", value: `<@${cmd.member.id}>`},
+                        {name: "Platform", value: "Discord"}
+                    )
+                    .setFooter({text: `ID : ${user.id} ・ ${getFormattedDate()}`})
+                    .setColor(Colors.Blue)
+            );
+        }
     }
 
     private async sendTimeoutMessageToUser(cmd: CommandInteraction, user: User, duration: string, reason: string): Promise<void> {
@@ -110,7 +118,7 @@ export default class Timeout extends Command {
         }
     }
 
-    private async handleRCONTimeout(user: User, duration: string, reason: string): Promise<void> {
+    private async handleRCONTimeout(user: User, duration: string, reason: string): Promise<void> {        
         try {
             const minecraftUsername = getMinecraftUsername(user);
             await sendRCONCommand(`/mute ${minecraftUsername} ${duration} ${reason}`);

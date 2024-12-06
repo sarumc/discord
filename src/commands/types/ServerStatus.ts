@@ -1,4 +1,4 @@
-import { CommandInteraction, EmbedBuilder, Colors, SlashCommandBuilder, SlashCommandOptionsOnlyBuilder } from "discord.js";
+import { CommandInteraction, EmbedBuilder, Colors, SlashCommandBuilder } from "discord.js";
 import { fetchBedrockServer, message } from "../../utils/Utils.ts";
 
 import Command from "../Command.ts";
@@ -9,7 +9,7 @@ export default class ServerStatus extends Command {
 
     protected readonly requiredRoles: string[] = [];
 
-    public readonly slashCommand: SlashCommandOptionsOnlyBuilder = new SlashCommandBuilder()
+    public readonly slashCommand: SlashCommandBuilder = new SlashCommandBuilder()
         .setName(message("cmd-serverstatus-name"))
         .setDescription(message("cmd-serverstatus-desc"))
     ;

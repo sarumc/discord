@@ -13,7 +13,7 @@ import {
     TextChannel,
     ChannelType
 } from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import { getFormattedDate, getMinecraftUsername, isServerOnline, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
 
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };
@@ -60,10 +60,15 @@ export default class Kick extends Command {
             return;
         }
 
-        if (!ing) {
-            await this.handleKickAction(cmd, user, reason);
+        if (ing) {
+            if(await isServerOnline(config.default.ip, config.default.rcon.port)) {
+                await this.handleRconKick(user, reason);
+            } else {
+                Logger.error("The server is not online");
+                await cmd.reply({ content: message("server-offline"), ephemeral: true });
+            }
         } else {
-            await this.handleRconKick(user, reason);
+            await this.handleKickAction(cmd, user, reason);
         }
     }
 

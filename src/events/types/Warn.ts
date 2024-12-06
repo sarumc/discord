@@ -8,6 +8,6 @@ export default class Warn extends Event {
 
     // deno-lint-ignore no-explicit-any
     public run(warn: any) : void {
-        Logger.warn(`Client warning -> ${warn}`);
+        Logger.warn(`Client warning: ${warn}`);
     }
 }

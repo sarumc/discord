@@ -1,62 +1,51 @@
 {
-    "token": "MTIzOTEyOTE4ODAyNDMyNDEzNg.GtSUcZ.nYhkTkkPeC63yyQGgPs0SVHfsTR6Gb9Cpsa2pU",
-    "ip": "mcpe.plutonium.best",
-    "port": 19132,
+  "token": "",
+  "ip": "194.87.217.160",
+  "port": 19132,
+  
+  "rcon": {
+    "port": 6666,
+    "password": ""
+  },
 
-    "rcon": {
-        "port": 6666,
-        "password": ""
+  "status_time": 10,
+  "query_api": "https://api.mcsrvstat.us/bedrock/2",
+
+  "database": {
+    "user": "",
+    "password": "",
+    "name": ""
+  },
+
+  "discord": {
+    "community_guild": "1236062003819450418",
+    "staff_guild": "1236062694164135936",
+    "channels": {
+      "cm_general": "1236062004876410952",
+      "cm_commands": "1236062004876410954",
+      "staff_general": "1236062694574919764",
+      "staff_commands": "1236062694574919766",
+      "horus": "1236062694574919761"
     },
-
-    "status_time": 10,
-    "query_api": "https://api.mcsrvstat.us/bedrock/2",
-
-    "discord": {
-        "community_guild": "1236062003819450418",
-        "staff_guild": "1236062694164135936",
-
-        "channels": {
-            "cm_general": "1236062004876410952",
-            "cm_commands": "1236062004876410954",
-            "tickets": "1236062004876410958",
-
-            "staff_general": "1236062694574919764",
-            "staff_commands": "1236062694574919766",
-            "horus": "1236062694574919761"
-        },
-
-        "categories": {
-            "tickets": "1236062004876410956"
-        },
-
-        "roles": {
-            "owner": "1236062003924172956",
-            "admin": "1236062003924172955",
-            "mod": "1236062003894816910",
-            "helper": "1236062003894816909",
-            "staff": "1236062003894816908",
-
-            "team": "1236062003894816903"
-        },
-
-        "emojis": {
-            "risisinge": "<:risisinge:1003333249059262584>"
-        },
-
-        "interactions": {
-            "staff-applications": "modal_0:staff-applications:",
-            "report-button": "button_0:report",
-            "partner-button": "button_1:partner",
-            "help-button": "button_2:help"
-        },
-
-        "tickets_setup": false,
-
-        "team": [
-            "503999314863980564",
-            "763644007586332682",
-            "1235284005939838997",
-            "288192515209953280"
-        ]
-    }
+    "roles": {
+      "owner": "1236062003924172956",
+      "admin": "1236062003924172955",
+      "mod": "1236062003894816910",
+      "helper": "1236062003894816909",
+      "staff": "1236062003894816908",
+      "team": "1236062003894816903"
+    },
+    "emojis": {
+      "risisinge": "<:risisinge:1003333249059262584>"
+    },
+    "interactions": {
+      "staff-applications": "modal_0:staff-applications:"
+    },
+    "team": [
+      "503999314863980564",
+      "763644007586332682",
+      "1235284005939838997",
+      "288192515209953280"
+    ]
+  }
 }

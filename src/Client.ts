@@ -26,6 +26,7 @@ export default class Client extends Discord {
 
         Logger.info(`Starting ${this.user?.username == null ? "program" : this.user?.username} - current version: alpha`);
         Client.instance = this;
+
         this.login(token);
 
         this.eventMgr = new EventManager();

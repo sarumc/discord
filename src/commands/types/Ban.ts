@@ -11,21 +11,19 @@ import {
     CommandInteractionOptionResolver,
     SlashCommandBuilder
 } from "discord.js";
-import { getFormattedDate, getMinecraftUsername, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
+import { getFormattedDate, getMinecraftUsername, isServerOnline, message, sendRCONCommand, sendToHorus } from "../../utils/Utils.ts";
 import Command from "../Command.ts";
 import * as config from "../../../resources/config.json" with { type: "json" };
 import Logger from "../../utils/Logger.ts";
 import Client from "../../Client.ts";
 
-const conf = config.default;
-
 export default class Ban extends Command {
     public readonly usage = `/${message("cmd-ban-name")} <${message("cmd-ban-options-user-name")}> [${message("cmd-ban-options-reason-name")}] [${message("cmd-ban-options-ing-name")}]`;
 
     protected readonly requiredRoles: string[] = [
-        conf.discord.roles.mod,
-        conf.discord.roles.admin,
-        conf.discord.roles.owner,
+        config.default.discord.roles.mod,
+        config.default.discord.roles.admin,
+        config.default.discord.roles.owner,
     ];
 
     public readonly slashCommand = new SlashCommandBuilder()
@@ -55,15 +53,18 @@ export default class Ban extends Command {
         const reason: string | null = (cmd.options as CommandInteractionOptionResolver).getString(message("cmd-ban-options-reason-name")) || "No reason provided";
         const ing: boolean | null = (cmd.options as CommandInteractionOptionResolver).getBoolean(message("cmd-ban-options-ing-name")) || false;
 
-        // Check if the user is valid and not the command initiator
         if (!user || !(cmd.member instanceof GuildMember) || user.id === cmd.member.id) {
             await cmd.reply({ content: message("self-sanctions"), ephemeral: true });
             return;
         }
 
-        // Handle ban based on whether it's an in-game ban or a Discord ban
         if (ing) {
-            await this.handleRconBan(user, reason);
+            if(await isServerOnline(config.default.ip, config.default.rcon.port)) {
+                await this.handleRconBan(user, reason);
+            } else {
+                Logger.error("The server is not online");
+                await cmd.reply({ content: message("server-offline"), ephemeral: true });
+            }
         } else {
             await this.handleBanAction(cmd, user, reason);
         }
@@ -89,7 +90,7 @@ export default class Ban extends Command {
     }
 
     private async handleRconBan(user: User, reason: string): Promise<void> {
-        try {
+        try {            
             const minecraftUsername = getMinecraftUsername(user);
             await sendRCONCommand(`/ban ${minecraftUsername} ${reason}`);
         } catch (error) {
@@ -98,9 +99,9 @@ export default class Ban extends Command {
     }
 
     private async fetchHorusChannel() {
-        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(conf.discord.channels.horus);
+        const channel = await (await Client.instance.getStaffGuild()).channels.fetch(config.default.discord.channels.horus);
         if (!channel || channel.type !== ChannelType.GuildText) {
-            Logger.error(`${conf.discord.channels.horus} is not a text channel of the Hoku guild`);
+            Logger.error(`${config.default.discord.channels.horus} is not a text channel of the Hoku guild`);
             return null;
         }
         return channel;
