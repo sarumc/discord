@@ -1,8 +1,14 @@
-# name: Security
+name: Security
 
-# on: [pull_request, push, workflow_dispatch]
+on: [pull_request, push, workflow_dispatch]
 
-# jobs:
+jobs:
+    nothing:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Do nothing
+              run: echo "Doing nothing"
+              
 #   scan:
 #     name: gitleaks
 #     runs-on: ubuntu-latest
