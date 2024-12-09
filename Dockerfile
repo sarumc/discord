@@ -26,7 +26,7 @@ RUN jq --arg token "$TOKEN" \
       '.token = $token | .rcon.password = $rcon_pass | .database.user = $db_user | .database.password = $db_pass | .database.name = $db_name' resources/config.json > resources/config.tmp && \
   mv resources/config.tmp resources/config.json
 
-RUN deno cache main.ts
+RUN deno cache index.ts
 
 RUN deno install
 ENTRYPOINT ["deno", "task", "run"]
