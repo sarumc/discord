@@ -16,8 +16,16 @@ ENV DB_USER=${DB_USER}
 ENV DB_PASS=${DB_PASS}
 ENV DB_NAME=${DB_NAME}
 
+RUN jq '.token = "my_secret_token" |
+        .rcon.password = "rcon_pass" |
+        .database.user = "db_user" |
+        .database.password = "db_pass" |
+        .database.name = "db_name"' /app/config.json > /app/config.tmp && mv /app/config.tmp /app/config.json
+
+RUN deno cache main.ts
+
 RUN deno install
-ENTRYPOINT ["deno", "task", "run", "token=${TOKEN}", "rconPass=${RCON_PASS}", "dbUser=${DB_USER}", "dbPass=${DB_PASS}", "dbName=${DB_NAME}"]
+ENTRYPOINT ["deno", "task", "run"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD deno eval "console.log('Health check');"
