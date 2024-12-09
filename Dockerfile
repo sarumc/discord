@@ -16,11 +16,13 @@ ENV DB_USER=${DB_USER}
 ENV DB_PASS=${DB_PASS}
 ENV DB_NAME=${DB_NAME}
 
-RUN jq '.token = "my_secret_token" |
-        .rcon.password = "rcon_pass" |
-        .database.user = "db_user" |
-        .database.password = "db_pass" |
-        .database.name = "db_name"' resources/config.json > resources/config.tmp && mv resources/config.tmp resources/config.json
+RUN jq --arg token "$TOKEN" \
+      --arg rcon_pass "$RCON_PASS" \
+      --arg db_user "$DB_USER" \
+      --arg db_pass "$DB_PASS" \
+      --arg db_name "$DB_NAME" \
+      '.token = $token | .rcon.password = $rcon_pass | .database.user = $db_user | .database.password = $db_pass | .database.name = $db_name' resources/config.json > resources/config.tmp && \
+  mv resources/config.tmp resources/config.json
 
 RUN deno cache main.ts
 
