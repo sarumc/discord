@@ -16,6 +16,8 @@ ENV DB_USER=${DB_USER}
 ENV DB_PASS=${DB_PASS}
 ENV DB_NAME=${DB_NAME}
 
+RUN apk add --no-cache jq
+
 RUN jq --arg token "$TOKEN" \
       --arg rcon_pass "$RCON_PASS" \
       --arg db_user "$DB_USER" \
