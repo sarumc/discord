@@ -1,6 +1,6 @@
 FROM docker.io/denoland/deno:alpine
 
-WORKDIR /usr/src/app
+WORKDIR /usr/srcresources
 
 COPY . .
 
@@ -20,7 +20,7 @@ RUN jq '.token = "my_secret_token" |
         .rcon.password = "rcon_pass" |
         .database.user = "db_user" |
         .database.password = "db_pass" |
-        .database.name = "db_name"' /app/config.json > /app/config.tmp && mv /app/config.tmp /app/config.json
+        .database.name = "db_name"' resources/config.json > resources/config.tmp && mv resources/config.tmp resources/config.json
 
 RUN deno cache main.ts
 

@@ -1,22 +1,18 @@
 {
-  "token": "",
+  "token": "YOUR_TOKEN",
   "ip": "194.87.217.160",
   "port": 19132,
-  
   "rcon": {
     "port": 6666,
-    "password": ""
+    "password": "YOUR_RCON_PASSWORD"
   },
-
   "status_time": 10,
   "query_api": "https://api.mcsrvstat.us/bedrock/2",
-
   "database": {
-    "user": "",
-    "password": "",
-    "name": ""
+    "user": "YOUR_DB_USER",
+    "password": "YOUR_DB_PASSWORD",
+    "name": "TEEEEEEEEEEEEEEEEEEST"
   },
-
   "discord": {
     "community_guild": "1236062003819450418",
     "staff_guild": "1236062694164135936",
