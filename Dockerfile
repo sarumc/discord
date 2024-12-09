@@ -1,6 +1,6 @@
 FROM docker.io/denoland/deno:alpine
 
-WORKDIR /usr/srcresources
+WORKDIR /usr/src/app
 
 COPY . .
 
