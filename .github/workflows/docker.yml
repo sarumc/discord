@@ -24,6 +24,12 @@ jobs:
       - name: Login to GitHub Container Registry
         run: echo ${{ secrets.GHCR_TOKEN }} | podman login ghcr.io --username ${{ github.actor }} --password-stdin
 
+      - name: Delete useless elements
+        run: |
+        rm -rf changelogs/ doxygen/ tests/
+        rm -rf .editorconfig .gitattributes .gitignore
+        rm -rf README.md LICENSE
+
       - name: Build and push Podman image
         run: |
           podman build --format docker \
