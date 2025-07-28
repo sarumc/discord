@@ -7,22 +7,22 @@ on:
 
 jobs:
   build:
-    name: Build and Push Podman Image
+    name: Build and Push Docker Image
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Set up Podman
-        run: sudo apt-get update && sudo apt-get install -y podman
+      - name: Set up Docker
+        run: sudo apt-get update && sudo apt-get install -y docker.io
 
       - name: Set lowercase repository name
         id: lowercase_repo
         run: echo "REPO_NAME=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
       - name: Login to GitHub Container Registry
-        run: echo ${{ secrets.GHCR_TOKEN }} | podman login ghcr.io --username ${{ github.actor }} --password-stdin
+        run: echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io --username ${{ github.actor }} --password-stdin
 
       - name: Delete useless elements
         run: |
@@ -30,13 +30,13 @@ jobs:
         rm -rf .editorconfig .gitattributes .gitignore
         rm -rf README.md LICENSE
 
-      - name: Build and push Podman image
+      - name: Build and push Docker image
         run: |
-          podman build --format docker \
+          docker build \
             --build-arg TOKEN=${{ secrets.DISCORD_TOKEN }} \
             --build-arg RCON_PASS=${{ secrets.RCON_PASSWORD }} \
             --build-arg DB_USER=${{ secrets.DATABASE_USER }} \
             --build-arg DB_PASS=${{ secrets.DATABASE_PASSWORD }} \
             --build-arg DB_NAME=${{ secrets.DATABASE_NAME }} \
             -t ghcr.io/${REPO_NAME}:latest .
-          podman push ghcr.io/${REPO_NAME}:latest
+          docker push ghcr.io/${REPO_NAME}:latest

@@ -36,10 +36,10 @@ You can also use Docker for this project, which ensures a consistent build envir
 
 To build the Docker image:
 ```
-podman build --build-arg TOKEN= --build-arg RCON_PASS= --build-arg DB_USER= --build-arg DB_PASS=  --build-arg DB_NAME= -t discord:latest .
+docker build --build-arg TOKEN= --build-arg RCON_PASS= --build-arg DB_USER= --build-arg DB_PASS=  --build-arg DB_NAME= -t discord:latest .
 ```
 
 To run the Docker container:
 ```
-podman run -d discord
+docker run -d discord
 ```
